@@ -69,57 +69,68 @@
   .botbtn{background:transparent;border:0;color:var(--green-txt);font-size:14px;font-weight:600;padding:6px 10px;cursor:pointer}
 
   /* ============ DASHBOARD ============ */
-  .dash{flex:1;display:flex;flex-direction:column;overflow-y:auto;max-width:430px;margin:0 auto;width:100%;padding-bottom:env(safe-area-inset-bottom)}
-  .dashhead{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 14px}
-  .dashhead .title{font-size:20px;font-weight:700;flex:1;text-align:center;padding-left:52px;color:#e7e8ec;cursor:pointer}
-  .dashhead .icons{display:flex;gap:16px}
-  .dashhead .icons svg{width:24px;height:24px;color:var(--green)}
-  .tabs{display:flex;gap:10px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none}
+  body.in-dash{background:#1f2024;padding-top:0}
+  .dash{flex:1;display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto;min-height:100vh}
+  .dashhead{position:sticky;top:0;z-index:5;background:#2c2e33;padding:env(safe-area-inset-top) 20px 0;display:flex;align-items:center;height:calc(44px + env(safe-area-inset-top))}
+  .dashhead .title{flex:1;text-align:center;padding-left:72px;font-size:19px;font-weight:800;color:#b9bbc1;letter-spacing:.2px;cursor:pointer}
+  .dashhead .icons{display:flex;gap:26px;align-items:center}
+  .dashhead .icons svg{width:25px;height:25px;color:#7cc957}
+  .scroll{flex:1;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .tabs{display:flex;gap:8px;padding:14px 14px 18px;overflow-x:auto;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{white-space:nowrap;background:#24262b;border:0;border-radius:12px;padding:13px 18px;color:var(--green);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
-  .tab.on{background:var(--green);color:#13260b}
-  .tab.promo{color:var(--orange)}
-  .tab svg{width:17px;height:17px}
-  .notice{margin:0 16px 16px;background:var(--card);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px}
-  .notice .ico{width:42px;height:42px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .notice .ico svg{width:22px;height:22px;color:#fff}
-  .notice span{flex:1;font-size:16px;font-weight:600;color:#e7e8ec}
-  .notice .x{color:var(--orange);font-size:22px;cursor:pointer;background:none;border:0}
-  .acct{margin:0 16px 16px;background:var(--card);border-radius:18px;padding:20px}
+  .tab{white-space:nowrap;background:#2b2d32;border:0;border-radius:7px;padding:0 14px;height:29px;color:#7cc957;font-size:12px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:10px;cursor:pointer;font-family:inherit}
+  .tab.on{background:#7cc957;color:#1d2a15}
+  .tab.promo{color:#f08a2e}
+  .tab svg{width:15px;height:15px}
+  .notice{margin:0 14px 30px;position:relative}
+  .notice::after{content:"";position:absolute;left:6px;right:6px;bottom:-8px;height:20px;background:#27292d;border-radius:0 0 12px 12px;z-index:0}
+  .notice .in{position:relative;z-index:1;background:#2b2d32;border-radius:12px;padding:15px 16px 15px 20px;display:flex;align-items:center;gap:22px}
+  .notice .ico{width:28px;height:28px;border-radius:50%;background:#f08a2e;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .notice .ico svg{width:15px;height:15px}
+  .notice span{flex:1;font-size:15px;font-weight:500;color:#e9eaee}
+  .notice .x{color:#f08a2e;font-size:20px;line-height:1;cursor:pointer;background:none;border:0;padding:4px}
+  .acct{margin:0 14px 8px;background:#2b2d32;border-radius:12px;padding:18px 14px 14px}
   .acct .top{display:flex;justify-content:space-between;align-items:flex-start}
-  .acct .aname{font-size:19px;font-weight:700;color:#eceef2}
-  .acct .iban{font-size:15px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
-  .acct .eye{width:40px;height:40px;border-radius:50%;background:#34363d;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
-  .acct .eye svg{width:20px;height:20px;color:#9a9ca3}
-  .acct .type{color:var(--orange);font-size:12px;font-weight:700;letter-spacing:.5px;margin-top:16px;display:flex;align-items:center;gap:10px}
-  .acct .type::after{content:"";flex:1;height:1px;background:var(--line)}
-  .acct .bal{font-size:44px;font-weight:700;margin-top:12px;letter-spacing:-1px}
-  .acct .bal small{font-size:20px;font-weight:600;color:#e7e8ec}
-  .acct .avail{color:var(--muted);font-size:15px;margin-top:8px}
-  .acct .avail b{color:#e7e8ec}
-  .acct .actions{display:flex;gap:12px;margin-top:18px}
-  .acct .actions button{flex:1;border:0;border-radius:14px;padding:16px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
-  .btn-pay{background:var(--green);color:#13260b}
-  .btn-opt{background:#34363d;color:#e7e8ec}
-  .acct .actions svg{width:17px;height:17px}
-  .banner{margin:0 16px 18px;border-radius:18px;overflow:hidden;position:relative;height:150px;background:linear-gradient(120deg,#3a4a3f,#5a6b57 60%,#8a9b7e)}
-  .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f1ccc,transparent 70%)}
-  .banner .tag{position:absolute;top:18px;left:18px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:8px}
-  .banner .btxt{position:absolute;bottom:20px;left:18px;right:60px;font-size:19px;font-weight:700;color:#fff;line-height:1.25}
-  .banner .x{position:absolute;top:16px;right:16px;color:#fff;background:none;border:0;font-size:22px;cursor:pointer}
-  .tx{padding:0 22px}
-  .txrow{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
-  .txrow:last-child{border-bottom:0}
-  .txrow .nm{font-size:17px;font-weight:500;color:#e7e8ec}
-  .txrow .dt{font-size:14px;color:var(--muted2);margin-top:6px}
-  .txrow .amt{font-size:17px;font-weight:700;white-space:nowrap}
-  .showall{margin:4px 16px 16px;background:var(--card);border:0;border-radius:16px;padding:18px;color:#e7e8ec;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
-  .showall svg{width:18px;height:18px;color:var(--muted)}
-  .navbar{display:flex;justify-content:space-around;padding:14px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #222;margin-top:auto}
-  .navitem{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;position:relative}
-  .navitem.on{color:var(--green)}
+  .acct .aname{font-size:17px;font-weight:800;color:#eceef2}
+  .acct .iban{font-size:15px;color:#a3a5ab;margin-top:2px;letter-spacing:.2px}
+  .acct .eye{width:30px;height:30px;border-radius:50%;background:#3c3e44;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;margin:2px 3px 0 0}
+  .acct .eye svg{width:17px;height:17px}
+  .acct .type{color:#f08a2e;font-size:11px;font-weight:800;letter-spacing:.2px;margin-top:16px;display:flex;align-items:center;gap:8px}
+  .acct .type::after{content:"";flex:1;height:1px;background:#3d3f45}
+  .acct .bal{font-size:30px;font-weight:800;margin-top:14px;letter-spacing:-.3px;min-height:40px;display:flex;align-items:baseline;gap:6px}
+  .acct .bal small{font-size:17px;font-weight:700}
+  .acct .avail{color:#d5d7dc;font-size:14px;margin-top:20px}
+  .acct .actions{display:flex;gap:8px;margin-top:12px}
+  .acct .actions button{flex:1;border:0;border-radius:9px;height:30px;font-size:12px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;font-family:inherit}
+  .btn-pay{background:#7cc957;color:#1d2a15}
+  .btn-opt{background:#3c3e44;color:#e7e8ec}
+  .acct .actions svg{width:14px;height:14px}
+  .banner{margin:0 14px 8px;border-radius:10px;overflow:hidden;position:relative;height:96px;
+    background:
+      radial-gradient(circle at 78% 40%,#d9b04a 0 9%,transparent 10%),
+      radial-gradient(circle at 92% 85%,#9ccc3a 0 16%,transparent 17%),
+      linear-gradient(115deg,#5b6f86 0%,#8c97a6 35%,#c9a77a 60%,#6f87a3 100%)}
+  .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0009,transparent 75%)}
+  .banner .tag{position:absolute;top:15px;left:15px;background:#f26a1b;color:#fff;font-size:13px;font-weight:800;padding:4px 8px;border-radius:6px}
+  .banner .btxt{position:absolute;bottom:16px;left:15px;right:40px;font-size:14px;font-weight:800;color:#fff;line-height:1.2;text-shadow:0 1px 3px #000a}
+  .banner .x{position:absolute;top:10px;right:14px;color:#fff;background:none;border:0;font-size:18px;cursor:pointer;text-shadow:0 1px 3px #000a}
+  .banner .pg{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+  .banner .pg i{width:6px;height:6px;border-radius:50%;background:#ffffff55}
+  .banner .pg i:first-child{background:#fffc}
+  .txcard{margin:0 14px 10px;background:#2b2d32;border-radius:12px;padding:4px 14px 14px}
+  .txrow{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 0 14px;border-bottom:1px solid #3d3f45}
+  .txrow:last-of-type{border-bottom:0}
+  .txrow .nm{font-size:14px;font-weight:400;color:#e7e8ec;letter-spacing:.1px}
+  .txrow .dt{font-size:12px;color:#a3a5ab;margin-top:6px}
+  .txrow .amt{font-size:15px;font-weight:800;white-space:nowrap;padding-left:10px;color:#eceef2}
+  .txrow .amt.plus{color:#7cc957}
+  .showall{width:100%;margin-top:4px;background:#3c3e44;border:0;border-radius:9px;height:30px;color:#e7e8ec;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:inherit}
+  .showall svg{width:14px;height:14px}
+  .navbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-around;align-items:flex-start;background:#1b1c20;border-top:1px solid #2a2c30;padding:8px 6px calc(10px + env(safe-area-inset-bottom))}
+  .navitem{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:#e3e4e8;font-size:11px;cursor:pointer;position:relative}
+  .navitem.on{color:#7cc957}
   .navitem svg{width:24px;height:24px}
-  .badge{position:absolute;top:-6px;right:2px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:999px}
+  .badge{position:absolute;top:-6px;left:calc(50% + 4px);background:#f08a2e;color:#fff;font-size:12px;font-weight:500;padding:0 6px;border-radius:999px;line-height:16px}
 </style>
 </head>
 <body>
@@ -175,59 +186,69 @@
 
 <!-- ===================== DASHBOARD ===================== -->
 <div class="screen" id="dash">
-
   <div class="dash">
     <div class="dashhead">
       <div class="title" onclick="logout()" title="Odjava">LarpBank</div>
       <div class="icons">
-        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M21 9c-3 1-6 1.2-9 1.2S6 10 3 9l-.5 1.9c2 .7 4 1 6 1.1l-.8 8 1.9.3.9-6.3h1l.9 6.3 1.9-.3-.8-8c2-.1 4-.4 6-1.1z"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="3.6" r="2.3"/><path d="M5 8.2h14v2.4h-5.4V22h-2.5v-6h-.2v6H8.4V10.6H5z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h13v9H7l-4 3.5zM18 8h3v12.5L17.5 17H8v-3h10z"/></svg>
       </div>
     </div>
-    <div class="tabs">
-      <button class="tab promo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.6.5-4.2 3.8 1.2 5.8L12 15.9 7 17.5l1.2-5.8L4 7.9l5.6-.5z"/></svg>UGODNOSTI</button>
-      <button class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 8h20zM4 10h3v7H4zm6.5 0h3v7h-3zM17 10h3v7h-3zM2 19h20v2H2z"/></svg>RAČUNI</button>
-      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>KARTICE</button>
-      <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 2 7 4 7 7v2H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7c0-3-2-5-5-5z"/></svg>VAR…</button>
-    </div>
-    <div class="notice">
-      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
-      <span>Imate nov e-račun</span>
-      <button class="x" onclick="this.closest('.notice').remove()">✕</button>
-    </div>
-    <div class="acct">
-      <div class="top">
-        <div>
-          <div class="aname">TRR PO/SP (EUR)</div>
-          <div class="iban">SI56 1234 5678 9012 345</div>
+    <div class="scroll">
+      <div class="tabs">
+        <button class="tab promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4l1.6 4.4L15 10l-4.4 1.6L9 16l-1.6-4.4L3 10l4.4-1.6z"/><path d="M18 3v4M16 5h4M18 15v4M16 17h4"/></svg>UGODNOSTI</button>
+        <button class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5L3 7v2h18V7zM5 10.5h2.4v6.5H5zm5.8 0h2.4v6.5h-2.4zm5.8 0H19v6.5h-2.4zM3 18.5h18V21H3z"/></svg>RAČUNI</button>
+        <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18"/></svg>KARTICE</button>
+        <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 11c0-3.3 3.1-6 7-6 1.6 0 3 .4 4.2 1.1L18 5v3.3c.8.8 1.3 1.7 1.6 2.7H21v4h-1.6c-.5 1.1-1.3 2-2.4 2.7V20h-3v-1.3c-.6.1-1.3.2-2 .2s-1.4-.1-2-.2V20H7v-2.3C5.2 16.5 4 14 4 11z"/></svg>VARČEVANJE</button>
+        <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>NALOŽBE</button>
+      </div>
+
+      <div class="notice">
+        <div class="in">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14 2H6v20h12V6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div>
+          <span>Imate nov e-račun</span>
+          <button class="x" onclick="this.closest('.notice').remove()">✕</button>
         </div>
-        <div class="eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/><path d="M2 2l20 20"/></svg></div>
       </div>
-      <div class="type">POSLOVNI RAČUN</div>
-      <div class="bal">12.345,67 <small>EUR</small></div>
-      <div class="avail">Razpoložljivo: <b>12.500,00 EUR</b></div>
-      <div class="actions">
-        <button class="btn-pay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
-        <button class="btn-opt">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+
+      <div class="acct">
+        <div class="top">
+          <div>
+            <div class="aname">TRR PO/SP (EUR)</div>
+            <div class="iban">SI56 1234 5678 9012 345</div>
+          </div>
+          <div class="eye" onclick="toggleBal()"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11.2a4.2 4.2 0 110-8.4 4.2 4.2 0 010 8.4z"/><circle cx="12" cy="12" r="2"/></svg></div>
+        </div>
+        <div class="type">POSLOVNI RAČUN</div>
+        <div class="bal" id="bal"></div>
+        <div class="avail">Razpoložljivo: <span id="avail"></span></div>
+        <div class="actions">
+          <button class="btn-pay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
+          <button class="btn-opt">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="tag">PRIPOROČITE</div>
+        <button class="x" onclick="this.closest('.banner').remove()">✕</button>
+        <div class="btxt">Priporočite nas prijateljem in prejmite do 400 € nagrade.</div>
+        <div class="pg"><i></i><i></i></div>
+      </div>
+
+      <div class="txcard">
+        <div class="txrow"><div><div class="nm">KAVARNA CENTRAL</div><div class="dt">18. 12. 2026</div></div><div class="amt">-4,20 EUR</div></div>
+        <div class="txrow"><div><div class="nm">TRGOVINA DEMO</div><div class="dt">18. 12. 2026</div></div><div class="amt">-36,90 EUR</div></div>
+        <div class="txrow"><div><div class="nm">BENCINSKI SERVIS</div><div class="dt">18. 12. 2026</div></div><div class="amt">-62,15 EUR</div></div>
+        <button class="showall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 12a8.5 8.5 0 102.5-6"/><path d="M3 3v4.5h4.5M12 8v4.5l3 2"/></svg>PRIKAŽI VSE TRANSAKCIJE</button>
       </div>
     </div>
-    <div class="banner">
-      <div class="tag">PRIPOROČITE NAS</div>
-      <button class="x" onclick="this.closest('.banner').remove()">✕</button>
-      <div class="btxt">Priporočite nas in prejmete lahko do 400 €!</div>
-    </div>
-    <div class="tx">
-      <div class="txrow"><div><div class="nm">KAVARNA CENTRAL</div><div class="dt">18. 12. 2026</div></div><div class="amt">-4,20 EUR</div></div>
-      <div class="txrow"><div><div class="nm">TRGOVINA DEMO</div><div class="dt">18. 12. 2026</div></div><div class="amt">-36,90 EUR</div></div>
-      <div class="txrow"><div><div class="nm">BENCINSKI SERVIS</div><div class="dt">18. 12. 2026</div></div><div class="amt">-62,15 EUR</div></div>
-    </div>
-    <button class="showall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>PRIKAŽI VSE TRANSAKCIJE</button>
+
     <div class="navbar">
-      <div class="navitem on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Domov</div>
-      <div class="navitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l3-5h12l3 5M3 9v9a2 2 0 002 2h14a2 2 0 002-2V9M3 9h18M8 13h8"/></svg>Zahteve</div>
-      <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>Plačaj</div>
-      <div class="navitem"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>Nabiralnik</div>
-      <div class="navitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.3l2-1.6-2-3.4-2.4 1a7 7 0 00-2.2-1.3L14 2h-4l-.3 2.4a7 7 0 00-2.2 1.3l-2.4-1-2 3.4 2 1.6a7 7 0 000 2.6l-2 1.6 2 3.4 2.4-1a7 7 0 002.2 1.3L10 22h4l.3-2.4a7 7 0 002.2-1.3l2.4 1 2-3.4-2-1.6A7 7 0 0019 12z"/></svg>Nastavitve</div>
+      <div class="navitem on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>Domov</div>
+      <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14l3 7v8a1 1 0 01-1 1H3a1 1 0 01-1-1v-8zm1.3 2L4.4 10.5H8.5c.4 1.4 1.8 2.5 3.5 2.5s3.1-1.1 3.5-2.5h4.1L17.7 6z"/></svg>Zahteve</div>
+      <div class="navitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 11.5l11-4.5-4.5 11-1.3-5.2z" fill="#1b1c20"/></svg>Plačaj</div>
+      <div class="navitem"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 5.5l9.5 7.5 9.5-7.5M2.5 18.5l7-6.5M21.5 18.5l-7-6.5"/></svg>Nabiralnik</div>
+      <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
     </div>
   </div>
 </div>
@@ -275,13 +296,24 @@
     }, 650);
   }
 
+  const BALANCE = "12.345,67", AVAILABLE = "12.500,00";
+  let hidden = false;
+  function renderBal(){
+    document.getElementById('bal').innerHTML = hidden ? '****' : BALANCE + ' <small>EUR</small>';
+    document.getElementById('avail').textContent = hidden ? '****' : AVAILABLE + ' EUR';
+  }
+  function toggleBal(){ hidden = !hidden; renderBal(); }
+  renderBal();
+
   function goDash(){
+    document.body.classList.add('in-dash');
     document.getElementById('login').classList.remove('on');
     document.getElementById('dash').classList.add('on');
     window.scrollTo(0,0);
   }
   function logout(){
     store(null); pin=''; render();
+    document.body.classList.remove('in-dash');
     hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
     document.getElementById('dash').classList.remove('on');
     document.getElementById('login').classList.add('on');

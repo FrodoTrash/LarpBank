@@ -1,4 +1,4 @@
-const CACHE = 'larpbank-v1';
+const CACHE = 'larpbank-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,13 +23,16 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(
-    caches.match(e.request).then((hit) =>
-      hit || fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match('./index.html'))
-    )
-  );
+  const save = (res) => {
+    const copy = res.clone();
+    caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+    return res;
+  };
+  // Pages: network first so updates show up; cache only when offline.
+  if (e.request.mode === 'navigate') {
+    e.respondWith(fetch(e.request).then(save).catch(() =>
+      caches.match(e.request).then((hit) => hit || caches.match('./index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then(save)));
 });

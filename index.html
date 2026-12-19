@@ -27,12 +27,6 @@
   .screen{display:none;flex-direction:column;min-height:100vh}
   .screen.on{display:flex}
 
-  /* status bar (only shown in browser; hidden when launched standalone) */
-  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 4px;font-size:16px;font-weight:600}
-  .sb-right{display:flex;align-items:center;gap:7px}
-  .loc{width:15px;height:15px;background:#2f8bff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
-  .loc svg{width:9px;height:9px}
-  @media(display-mode:standalone){.statusbar{display:none}}
 
   /* ============ LOGIN ============ */
   .login{flex:1;display:flex;flex-direction:column;padding:0 24px 24px;max-width:430px;margin:0 auto;width:100%}
@@ -132,13 +126,6 @@
 
 <!-- ===================== LOGIN ===================== -->
 <div class="screen on" id="login">
-  <div class="statusbar">
-    <div>13:32 <span class="loc"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2 11l20-8-8 20-2-8z"/></svg></span></div>
-    <div class="sb-right">
-      <svg width="20" height="14" viewBox="0 0 20 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
-      <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><rect x="1" y="1.5" width="22" height="11" rx="3" stroke="#fff" opacity=".4"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="24.5" y="5" width="2" height="4" rx="1" fill="#fff" opacity=".4"/></svg>
-    </div>
-  </div>
 
   <div class="login">
     <div class="brand">
@@ -188,13 +175,6 @@
 
 <!-- ===================== DASHBOARD ===================== -->
 <div class="screen" id="dash">
-  <div class="statusbar">
-    <div>13:32 <span class="loc"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2 11l20-8-8 20-2-8z"/></svg></span></div>
-    <div class="sb-right">
-      <svg width="20" height="14" viewBox="0 0 20 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
-      <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><rect x="1" y="1.5" width="22" height="11" rx="3" stroke="#fff" opacity=".4"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="24.5" y="5" width="2" height="4" rx="1" fill="#fff" opacity=".4"/></svg>
-    </div>
-  </div>
 
   <div class="dash">
     <div class="dashhead">

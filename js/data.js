@@ -37,7 +37,7 @@ function renderBal(){
   balEl.classList.toggle('hid', hidden);
   balEl.innerHTML = hidden ? '****' : fmt(bal) + ' <small>EUR</small>';
   document.getElementById('eye').innerHTML = hidden ? EYE_OPEN : EYE_SHUT;
-  document.getElementById('welcome').textContent = D.greet ? `Dobrodošli, ${D.greet}!` : 'Dobrodošli!';
+  document.getElementById('welcome').textContent = D.greet ? `Dobrodošli, ${D.greet}!` : 'Dobrodošli, !';
   document.getElementById('avail').textContent = hidden ? '****' : fmt(av) + ' EUR';
   const list = sorted();
   document.getElementById('txlist').innerHTML = (showAll ? list : list.slice(0,3)).map(txRow).join('');

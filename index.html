@@ -131,6 +131,33 @@
   .navitem.on{color:#7cc957}
   .navitem svg{width:24px;height:24px}
   .badge{position:absolute;top:-6px;left:calc(50% + 4px);background:#f08a2e;color:#fff;font-size:12px;font-weight:500;padding:0 6px;border-radius:999px;line-height:16px}
+  /* ============ SETTINGS ============ */
+  .back{background:none;border:0;color:#7cc957;width:36px;height:36px;display:flex;align-items:center;cursor:pointer}
+  .back svg{width:24px;height:24px}
+  .set{padding:6px 14px calc(30px + env(safe-area-inset-bottom))}
+  .sec{color:#f08a2e;font-size:11px;font-weight:800;letter-spacing:.3px;margin:18px 2px 8px;text-transform:uppercase}
+  .set .card{background:#2b2d32;border-radius:12px;padding:14px}
+  .set label{display:block;font-size:12px;color:#a3a5ab;margin-bottom:12px}
+  .set input{display:block;width:100%;margin-top:5px;background:#1f2024;border:1px solid #3d3f45;border-radius:8px;padding:10px;color:#eceef2;font-size:16px;font-family:inherit;-webkit-appearance:none;min-height:42px}
+  .set input:focus{outline:none;border-color:#7cc957}
+  .row2{display:flex;gap:10px}.row2 label{flex:1;min-width:0}
+  .note{font-size:12px;color:#8a8c93;line-height:1.4}
+  .sum{margin-top:10px;font-size:14px;color:#d5d7dc}
+  .seg{display:flex;background:#1f2024;border-radius:9px;padding:3px;margin-bottom:12px}
+  .seg button{flex:1;border:0;background:none;color:#a3a5ab;font-weight:700;font-size:12px;height:32px;border-radius:7px;font-family:inherit}
+  .seg button.on{background:#3c3e44;color:#eceef2}
+  .seg #t-in.on{color:#7cc957}
+  .big{width:100%;border:0;border-radius:9px;height:40px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:4px}
+  .danger{margin-top:22px;color:#e07a77}
+  .srow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #3d3f45}
+  .srow:last-child{border-bottom:0}
+  .srow .i{flex:1;min-width:0}
+  .srow .nm{font-size:13px;color:#e7e8ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .srow .dt{font-size:11px;color:#a3a5ab;margin-top:3px}
+  .srow .amt{font-size:13px;font-weight:800;white-space:nowrap}
+  .srow .amt.plus{color:#7cc957}
+  .srow button{background:#3c3e44;border:0;color:#e7e8ec;border-radius:7px;width:30px;height:30px;font-size:13px;cursor:pointer}
+  .empty{font-size:13px;color:#8a8c93;text-align:center;padding:8px}
 </style>
 </head>
 <body>
@@ -214,12 +241,12 @@
       <div class="acct">
         <div class="top">
           <div>
-            <div class="aname">TRR PO/SP (EUR)</div>
-            <div class="iban">SI56 1234 5678 9012 345</div>
+            <div class="aname" id="aname"></div>
+            <div class="iban" id="iban"></div>
           </div>
           <div class="eye" onclick="toggleBal()"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11.2a4.2 4.2 0 110-8.4 4.2 4.2 0 010 8.4z"/><circle cx="12" cy="12" r="2"/></svg></div>
         </div>
-        <div class="type">POSLOVNI RAČUN</div>
+        <div class="type" id="atype"></div>
         <div class="bal" id="bal"></div>
         <div class="avail">Razpoložljivo: <span id="avail"></span></div>
         <div class="actions">
@@ -236,10 +263,8 @@
       </div>
 
       <div class="txcard">
-        <div class="txrow"><div><div class="nm">KAVARNA CENTRAL</div><div class="dt">18. 12. 2026</div></div><div class="amt">-4,20 EUR</div></div>
-        <div class="txrow"><div><div class="nm">TRGOVINA DEMO</div><div class="dt">18. 12. 2026</div></div><div class="amt">-36,90 EUR</div></div>
-        <div class="txrow"><div><div class="nm">BENCINSKI SERVIS</div><div class="dt">18. 12. 2026</div></div><div class="amt">-62,15 EUR</div></div>
-        <button class="showall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 12a8.5 8.5 0 102.5-6"/><path d="M3 3v4.5h4.5M12 8v4.5l3 2"/></svg>PRIKAŽI VSE TRANSAKCIJE</button>
+        <div id="txlist"></div>
+        <button class="showall" onclick="toggleAll()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 12a8.5 8.5 0 102.5-6"/><path d="M3 3v4.5h4.5M12 8v4.5l3 2"/></svg><span id="showlbl">PRIKAŽI VSE TRANSAKCIJE</span></button>
       </div>
     </div>
 
@@ -248,7 +273,45 @@
       <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14l3 7v8a1 1 0 01-1 1H3a1 1 0 01-1-1v-8zm1.3 2L4.4 10.5H8.5c.4 1.4 1.8 2.5 3.5 2.5s3.1-1.1 3.5-2.5h4.1L17.7 6z"/></svg>Zahteve</div>
       <div class="navitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 11.5l11-4.5-4.5 11-1.3-5.2z" fill="#1b1c20"/></svg>Plačaj</div>
       <div class="navitem"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 5.5l9.5 7.5 9.5-7.5M2.5 18.5l7-6.5M21.5 18.5l-7-6.5"/></svg>Nabiralnik</div>
-      <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
+      <div class="navitem" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SETTINGS ===================== -->
+<div class="screen" id="settings">
+  <div class="dash">
+    <div class="dashhead">
+      <button class="back" onclick="closeSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="title" style="padding-left:0;padding-right:36px">Nastavitve</div>
+    </div>
+    <div class="set">
+      <div class="sec">Račun</div>
+      <div class="card">
+        <label>Ime računa<input id="f-name"></label>
+        <label>IBAN<input id="f-iban"></label>
+        <label>Oznaka<input id="f-type"></label>
+        <label>Dovoljena prekoračitev (EUR)<input id="f-limit" inputmode="decimal"></label>
+        <div class="note">Stanje = vsota vseh transakcij spodaj. Razpoložljivo = stanje + prekoračitev.</div>
+        <div class="sum">Trenutno stanje: <b id="s-bal"></b></div>
+      </div>
+
+      <div class="sec">Dodaj transakcijo</div>
+      <div class="card">
+        <label>Prejemnik / plačnik<input id="t-name" placeholder="npr. NAKAZILO - DEDIŠČINA"></label>
+        <div class="row2">
+          <label>Datum<input id="t-date" type="date"></label>
+          <label>Znesek (EUR)<input id="t-amt" inputmode="decimal" placeholder="1.000.000,00"></label>
+        </div>
+        <div class="seg"><button id="t-in" onclick="setDir(1)">PRILIV +</button><button id="t-out" class="on" onclick="setDir(-1)">ODLIV −</button></div>
+        <button class="btn-pay big" id="t-save" onclick="saveTx()">DODAJ</button>
+        <button class="btn-opt big" id="t-cancel" onclick="resetForm()" style="display:none">PREKLIČI UREJANJE</button>
+      </div>
+
+      <div class="sec">Transakcije</div>
+      <div class="card" id="s-list"></div>
+
+      <button class="btn-opt big danger" onclick="resetAll()">PONASTAVI NA PRIVZETO</button>
     </div>
   </div>
 </div>
@@ -296,27 +359,102 @@
     }, 650);
   }
 
-  const BALANCE = "12.345,67", AVAILABLE = "12.500,00";
-  let hidden = false;
+  // ---------- data (saved on this device) ----------
+  const DATA_KEY = "larpbank_data";
+  const DEFAULTS = {
+    name: "TRR PO/SP (EUR)", iban: "SI56 1234 5678 9012 345", type: "POSLOVNI RAČUN", limit: 0,
+    tx: [
+      {id:1, name:"PRENOS Z VARČEVALNEGA RAČUNA", date:"2026-12-10", amt:10000},
+      {id:2, name:"PLAČA DECEMBER", date:"2026-12-15", amt:2450},
+      {id:3, name:"BENCINSKI SERVIS", date:"2026-12-18", amt:-62.15},
+      {id:4, name:"TRGOVINA DEMO", date:"2026-12-18", amt:-36.90},
+      {id:5, name:"KAVARNA CENTRAL", date:"2026-12-18", amt:-4.20}
+    ]
+  };
+  function load(){ try{ const d = JSON.parse(localStorage.getItem(DATA_KEY)); if(d && Array.isArray(d.tx)) return d; }catch(e){} return JSON.parse(JSON.stringify(DEFAULTS)); }
+  function save(){ try{ localStorage.setItem(DATA_KEY, JSON.stringify(D)); }catch(e){} }
+  let D = load();
+
+  const esc = (t) => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (n) => { const s = Math.abs(n).toFixed(2).split('.'); return (n<0?'-':'') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.') + ',' + s[1]; };
+  const fdate = (iso) => { const [y,m,d] = iso.split('-'); return `${+d}. ${+m}. ${y}`; };
+  const parseAmt = (v) => { v = String(v).trim().replace(/\s/g,''); if(v.includes(',')) v = v.replace(/\./g,'').replace(',','.'); else if((v.match(/\./g)||[]).length>1) v = v.replace(/\./g,''); return parseFloat(v); };
+  const total = () => Math.round(D.tx.reduce((a,t)=>a+t.amt,0)*100)/100;
+  const sorted = () => [...D.tx].sort((a,b)=> b.date.localeCompare(a.date) || b.id-a.id);
+
+  let hidden = false, showAll = false;
+  function txRow(t){ return `<div class="txrow"><div><div class="nm">${esc(t.name)}</div><div class="dt">${fdate(t.date)}</div></div><div class="amt${t.amt>0?' plus':''}">${t.amt>0?'+':''}${fmt(t.amt)} EUR</div></div>`; }
   function renderBal(){
-    document.getElementById('bal').innerHTML = hidden ? '****' : BALANCE + ' <small>EUR</small>';
-    document.getElementById('avail').textContent = hidden ? '****' : AVAILABLE + ' EUR';
+    const bal = total(), av = bal + (+D.limit||0);
+    document.getElementById('aname').textContent = D.name;
+    document.getElementById('iban').textContent = D.iban;
+    document.getElementById('atype').textContent = D.type;
+    document.getElementById('bal').innerHTML = hidden ? '****' : fmt(bal) + ' <small>EUR</small>';
+    document.getElementById('avail').textContent = hidden ? '****' : fmt(av) + ' EUR';
+    const list = sorted();
+    document.getElementById('txlist').innerHTML = (showAll ? list : list.slice(0,3)).map(txRow).join('');
+    document.getElementById('showlbl').textContent = showAll ? 'PRIKAŽI MANJ' : 'PRIKAŽI VSE TRANSAKCIJE';
   }
   function toggleBal(){ hidden = !hidden; renderBal(); }
+  function toggleAll(){ showAll = !showAll; renderBal(); }
   renderBal();
+
+  // ---------- settings ----------
+  let dir = -1, editId = null;
+  const $ = (id) => document.getElementById(id);
+  function show(id){ document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on', x.id===id)); window.scrollTo(0,0); }
+  function openSettings(){
+    $('f-name').value = D.name; $('f-iban').value = D.iban; $('f-type').value = D.type; $('f-limit').value = D.limit ? fmt(D.limit) : '';
+    resetForm(); renderSet(); show('settings');
+  }
+  function closeSettings(){ readAcct(); renderBal(); show('dash'); }
+  function readAcct(){
+    D.name = $('f-name').value.trim() || DEFAULTS.name;
+    D.iban = $('f-iban').value.trim();
+    D.type = $('f-type').value.trim();
+    const l = parseAmt($('f-limit').value); D.limit = isFinite(l) ? Math.abs(l) : 0;
+    save();
+  }
+  ['f-name','f-iban','f-type','f-limit'].forEach(id => $(id).addEventListener('change', ()=>{ readAcct(); renderSet(); }));
+  function setDir(d){ dir = d; $('t-in').classList.toggle('on', d>0); $('t-out').classList.toggle('on', d<0); }
+  function resetForm(){
+    editId = null; $('t-name').value = ''; $('t-amt').value = ''; $('t-date').value = new Date().toISOString().slice(0,10);
+    setDir(-1); $('t-save').textContent = 'DODAJ'; $('t-cancel').style.display = 'none';
+  }
+  function saveTx(){
+    const name = $('t-name').value.trim().toUpperCase(), amt = parseAmt($('t-amt').value), date = $('t-date').value;
+    if(!name){ $('t-name').focus(); return; }
+    if(!isFinite(amt) || amt===0){ $('t-amt').focus(); return; }
+    if(!date){ $('t-date').focus(); return; }
+    const v = Math.round(Math.abs(amt)*100)/100 * dir;
+    if(editId!==null){ const t = D.tx.find(t=>t.id===editId); Object.assign(t,{name,date,amt:v}); }
+    else D.tx.push({id: Date.now(), name, date, amt: v});
+    save(); resetForm(); renderSet();
+  }
+  function editTx(id){
+    const t = D.tx.find(t=>t.id===id); if(!t) return;
+    editId = id; $('t-name').value = t.name; $('t-date').value = t.date; $('t-amt').value = fmt(Math.abs(t.amt)); setDir(t.amt>0?1:-1);
+    $('t-save').textContent = 'SHRANI'; $('t-cancel').style.display = 'block';
+    $('t-name').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function delTx(id){ if(!confirm('Izbrišem transakcijo?')) return; D.tx = D.tx.filter(t=>t.id!==id); if(editId===id) resetForm(); save(); renderSet(); }
+  function renderSet(){
+    $('s-bal').textContent = fmt(total()) + ' EUR';
+    const l = sorted();
+    $('s-list').innerHTML = l.length ? l.map(t=>`<div class="srow"><div class="i"><div class="nm">${esc(t.name)}</div><div class="dt">${fdate(t.date)}</div></div><div class="amt${t.amt>0?' plus':''}">${t.amt>0?'+':''}${fmt(t.amt)}</div><button onclick="editTx(${t.id})">✎</button><button onclick="delTx(${t.id})">✕</button></div>`).join('') : '<div class="empty">Ni transakcij</div>';
+  }
+  function resetAll(){ if(!confirm('Ponastavim vse na privzete vrednosti?')) return; D = JSON.parse(JSON.stringify(DEFAULTS)); save(); openSettings(); }
 
   function goDash(){
     document.body.classList.add('in-dash');
-    document.getElementById('login').classList.remove('on');
-    document.getElementById('dash').classList.add('on');
+    renderBal(); show('dash');
     window.scrollTo(0,0);
   }
   function logout(){
     store(null); pin=''; render();
     document.body.classList.remove('in-dash');
     hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
-    document.getElementById('dash').classList.remove('on');
-    document.getElementById('login').classList.add('on');
+    show('login');
   }
 
   // open straight to dashboard if already signed in on this device

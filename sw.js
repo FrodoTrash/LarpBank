@@ -1,4 +1,4 @@
-const CACHE = 'larpbank-v8';
+const CACHE = 'larpbank-v9';
 const ASSETS = [
   './',
   './index.html',

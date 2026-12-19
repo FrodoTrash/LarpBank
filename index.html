@@ -2,7 +2,8 @@
 <html lang="sl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
 <title>LarpBank</title>
 
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +19,12 @@
     --muted:#9a9ca3;--muted2:#6f717a;--green:#84c44a;--green-txt:#86c44a;--orange:#ef8a2b;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{height:100%}
+  html,body{height:100%;background:var(--bg);overscroll-behavior:none}
+  body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+  input{-webkit-user-select:text;user-select:text}
+  button{font-family:inherit;-webkit-user-select:none}
+  img,svg{-webkit-user-drag:none}
+  html:has(body.in-dash){background:#1f2024}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
     background:var(--bg);color:var(--txt);min-height:100vh;
@@ -312,6 +318,7 @@
       <div class="card" id="s-list"></div>
 
       <button class="btn-opt big danger" onclick="resetAll()">PONASTAVI NA PRIVZETO</button>
+      <div class="note" style="text-align:center;margin-top:16px">LarpBank <span id="ver"></span></div>
     </div>
   </div>
 </div>
@@ -460,11 +467,27 @@
   // open straight to dashboard if already signed in on this device
   if(stored()==="1") goDash();
 
-  // PWA service worker (fails silently where the sandbox blocks it)
+  // ---------- app behaviour ----------
+  const VERSION = "v5";
+  document.getElementById('ver').textContent = VERSION;
+  // block pinch / double-tap zoom (iOS ignores user-scalable=no)
+  ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+  let lastTouch = 0;
+  document.addEventListener('touchend', e => { const n = Date.now(); if(n - lastTouch < 320 && !e.target.closest('input')) e.preventDefault(); lastTouch = n; }, {passive:false});
+  document.addEventListener('contextmenu', e => { if(!e.target.closest('input')) e.preventDefault(); });
+
+  // ---------- auto-update ----------
+  // iOS resumes home-screen apps instead of relaunching them, so check for a
+  // new version on every resume and reload as soon as one takes over.
   if('serviceWorker' in navigator){
-    window.addEventListener('load', ()=>{
-      navigator.serviceWorker.register('sw.js').catch(()=>{});
-    });
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if(!reloading){ reloading = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
+      const check = () => reg.update().catch(()=>{});
+      document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') check(); });
+      window.addEventListener('focus', check);
+      check();
+    }).catch(()=>{});
   }
 </script>
 </body>

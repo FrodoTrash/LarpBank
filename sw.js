@@ -1,4 +1,4 @@
-const CACHE = 'larpbank-v4';
+const CACHE = 'larpbank-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const ASSETS = [
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, {cache: 'reload'})))).catch(() => {}));
 });
 
 self.addEventListener('activate', (e) => {
@@ -30,7 +30,7 @@ self.addEventListener('fetch', (e) => {
   };
   // Pages: network first so updates show up; cache only when offline.
   if (e.request.mode === 'navigate') {
-    e.respondWith(fetch(e.request).then(save).catch(() =>
+    e.respondWith(fetch(e.request, {cache: 'no-store'}).then(save).catch(() =>
       caches.match(e.request).then((hit) => hit || caches.match('./index.html'))));
     return;
   }

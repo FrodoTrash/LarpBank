@@ -1,0 +1,53 @@
+// Smoke test + screenshots. Run from repo root:  node tools/test.js [outDir]
+// Serves the repo over http (fetch of assets/faceid.svg fails on file://),
+// emulates an iPhone 16 Pro Max viewport, and checks the main flows.
+const http = require('http'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.resolve(process.argv[2] || '/tmp/larpbank-shots');
+const TYPES = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.woff2':'font/woff2', '.webmanifest':'application/manifest+json' };
+
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(req.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+});
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  await new Promise(r => server.listen(0, r));
+  const url = `http://localhost:${server.address().port}/`;
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 440, height: 956 }, screen: { width: 440, height: 956 }, deviceScaleFactor: 1 });
+  const errors = []; page.on('pageerror', e => errors.push(e.message));
+  let ok = true; const check = (name, cond) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}`); ok = ok && cond; };
+  const shot = (n) => page.screenshot({ path: path.join(OUT, n + '.png') });
+  const on = (id) => page.$eval('#' + id, e => e.classList.contains('on'));
+
+  await page.goto(url);
+  await page.waitForTimeout(1900); await shot('1-faceid');
+  check('Face ID overlay visible ~1.9s after launch', await page.$eval('#fid', e => e.classList.contains('on')));
+  await page.waitForTimeout(3800); await shot('2-dash-loading');
+  check('dashboard reached ~5.7s after launch', await on('dash'));
+  await page.waitForTimeout(1000); await shot('3-dash');
+
+  await page.click('text=Nastavitve');
+  check('settings opens', await on('settings'));
+  await page.fill('#t-name', 'test priliv'); await page.fill('#t-amt', '1.000,00');
+  await page.click('#t-in'); await page.click('#t-save'); await shot('4-settings');
+  await page.click('.back');
+  const bal = await page.textContent('#bal');
+  check(`balance includes added tx (${bal.trim()})`, bal.includes('13.346,75'));
+  check('data persists after reload', await page.reload().then(() => page.evaluate(() => total())) === 13346.75);
+
+  await page.evaluate(() => { runId++; fidBusy = false; setBusy(false); show('login'); });
+  for (const k of '848484') await page.click(`.key:text-is("${k}")`);
+  await page.waitForTimeout(900);
+  check('PIN 848484 unlocks', await on('dash'));
+
+  check('no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''), errors.length === 0);
+  console.log('screenshots:', OUT);
+  await browser.close(); server.close(); process.exit(ok ? 0 : 1);
+})();

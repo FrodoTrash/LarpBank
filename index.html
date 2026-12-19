@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LarpBank</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#16171b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LarpBank">
+<style>
+  :root{
+    --bg:#16171b;--card:#26282d;--line:#34363d;--txt:#f3f4f6;
+    --muted:#9a9ca3;--muted2:#6f717a;--green:#84c44a;--green-txt:#86c44a;--orange:#ef8a2b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--txt);min-height:100vh;
+    padding-top:env(safe-area-inset-top);
+  }
+  .screen{display:none;flex-direction:column;min-height:100vh}
+  .screen.on{display:flex}
+
+  /* status bar (only shown in browser; hidden when launched standalone) */
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:10px 26px 4px;font-size:16px;font-weight:600}
+  .sb-right{display:flex;align-items:center;gap:7px}
+  .loc{width:15px;height:15px;background:#2f8bff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+  .loc svg{width:9px;height:9px}
+  @media(display-mode:standalone){.statusbar{display:none}}
+
+  /* ============ LOGIN ============ */
+  .login{flex:1;display:flex;flex-direction:column;padding:0 24px 24px;max-width:430px;margin:0 auto;width:100%}
+  .brand{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:38px;position:relative}
+  .brand .logo{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a8c93,#54565c);position:relative}
+  .brand .logo::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:#16171b;top:7px;left:11px}
+  .brand .name{font-size:27px;font-weight:300;color:#a7a9b0;letter-spacing:.5px}
+  .brand .name b{font-weight:700;color:#c7c9cf}
+  .access{position:absolute;right:0;top:-4px;width:46px;height:46px;border-radius:50%;background:#3f6d9e;display:flex;align-items:center;justify-content:center}
+  .access svg{width:24px;height:24px;color:#fff}
+
+  .welcome{text-align:center;font-size:22px;font-weight:700;color:#c9cbd1;margin-top:42px}
+
+  .dots{display:flex;justify-content:center;gap:30px;margin-top:38px}
+  .dot{width:16px;height:16px;border-radius:50%;background:#3a3c43;transition:.15s;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#13260b}
+  .dot.fill{background:var(--green)}
+  .dots.err .dot{background:#d9534f66}
+  .dots.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+
+  .hint{text-align:center;color:var(--muted2);font-size:14px;margin-top:20px;min-height:18px}
+  .hint.bad{color:#e07a77}
+
+  .linkrow{display:flex;justify-content:center;gap:12px;margin-top:24px}
+  .linkbtn{background:#20262160;border:0;color:var(--green-txt);font-size:14px;font-weight:600;padding:12px 20px;border-radius:12px;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .linkbtn svg{width:17px;height:17px}
+
+  .loadbtn{margin-top:auto;background:var(--green);border:0;border-radius:18px;padding:22px;color:#13260b;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:96px;justify-content:center;letter-spacing:.4px}
+  .loadbtn[disabled]{opacity:.9}
+  .spinner{width:26px;height:26px;border:3px solid #18300e55;border-top-color:#1f3a12;border-radius:50%;animation:spin 1s linear infinite;display:none}
+  .loadbtn.loading .spinner{display:block}
+  .loadbtn.loading .lbl{display:none}
+
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .key{background:#2b2d33;border:0;border-radius:16px;height:72px;color:#d8dade;font-size:28px;font-weight:400;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .key:active{background:#3a3d45}
+  .key.icon svg{width:30px;height:30px;color:#9a9ca3}
+
+  .botrow{display:flex;justify-content:center;gap:16px;margin-top:22px}
+  .botbtn{background:transparent;border:0;color:var(--green-txt);font-size:14px;font-weight:600;padding:6px 10px;cursor:pointer}
+
+  /* ============ DASHBOARD ============ */
+  .dash{flex:1;display:flex;flex-direction:column;overflow-y:auto;max-width:430px;margin:0 auto;width:100%;padding-bottom:env(safe-area-inset-bottom)}
+  .dashhead{display:flex;align-items:center;justify-content:space-between;padding:10px 22px 14px}
+  .dashhead .title{font-size:20px;font-weight:700;flex:1;text-align:center;padding-left:52px;color:#e7e8ec;cursor:pointer}
+  .dashhead .icons{display:flex;gap:16px}
+  .dashhead .icons svg{width:24px;height:24px;color:var(--green)}
+  .tabs{display:flex;gap:10px;padding:0 16px 16px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;background:#24262b;border:0;border-radius:12px;padding:13px 18px;color:var(--green);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer}
+  .tab.on{background:var(--green);color:#13260b}
+  .tab.promo{color:var(--orange)}
+  .tab svg{width:17px;height:17px}
+  .notice{margin:0 16px 16px;background:var(--card);border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px}
+  .notice .ico{width:42px;height:42px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .notice .ico svg{width:22px;height:22px;color:#fff}
+  .notice span{flex:1;font-size:16px;font-weight:600;color:#e7e8ec}
+  .notice .x{color:var(--orange);font-size:22px;cursor:pointer;background:none;border:0}
+  .acct{margin:0 16px 16px;background:var(--card);border-radius:18px;padding:20px}
+  .acct .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .acct .aname{font-size:19px;font-weight:700;color:#eceef2}
+  .acct .iban{font-size:15px;color:var(--muted);margin-top:3px;letter-spacing:.3px}
+  .acct .eye{width:40px;height:40px;border-radius:50%;background:#34363d;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer}
+  .acct .eye svg{width:20px;height:20px;color:#9a9ca3}
+  .acct .type{color:var(--orange);font-size:12px;font-weight:700;letter-spacing:.5px;margin-top:16px;display:flex;align-items:center;gap:10px}
+  .acct .type::after{content:"";flex:1;height:1px;background:var(--line)}
+  .acct .bal{font-size:44px;font-weight:700;margin-top:12px;letter-spacing:-1px}
+  .acct .bal small{font-size:20px;font-weight:600;color:#e7e8ec}
+  .acct .avail{color:var(--muted);font-size:15px;margin-top:8px}
+  .acct .avail b{color:#e7e8ec}
+  .acct .actions{display:flex;gap:12px;margin-top:18px}
+  .acct .actions button{flex:1;border:0;border-radius:14px;padding:16px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+  .btn-pay{background:var(--green);color:#13260b}
+  .btn-opt{background:#34363d;color:#e7e8ec}
+  .acct .actions svg{width:17px;height:17px}
+  .banner{margin:0 16px 18px;border-radius:18px;overflow:hidden;position:relative;height:150px;background:linear-gradient(120deg,#3a4a3f,#5a6b57 60%,#8a9b7e)}
+  .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1f1ccc,transparent 70%)}
+  .banner .tag{position:absolute;top:18px;left:18px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:8px}
+  .banner .btxt{position:absolute;bottom:20px;left:18px;right:60px;font-size:19px;font-weight:700;color:#fff;line-height:1.25}
+  .banner .x{position:absolute;top:16px;right:16px;color:#fff;background:none;border:0;font-size:22px;cursor:pointer}
+  .tx{padding:0 22px}
+  .txrow{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+  .txrow:last-child{border-bottom:0}
+  .txrow .nm{font-size:17px;font-weight:500;color:#e7e8ec}
+  .txrow .dt{font-size:14px;color:var(--muted2);margin-top:6px}
+  .txrow .amt{font-size:17px;font-weight:700;white-space:nowrap}
+  .showall{margin:4px 16px 16px;background:var(--card);border:0;border-radius:16px;padding:18px;color:#e7e8ec;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+  .showall svg{width:18px;height:18px;color:var(--muted)}
+  .navbar{display:flex;justify-content:space-around;padding:14px 10px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #222;margin-top:auto}
+  .navitem{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;position:relative}
+  .navitem.on{color:var(--green)}
+  .navitem svg{width:24px;height:24px}
+  .badge{position:absolute;top:-6px;right:2px;background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:999px}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN ===================== -->
+<div class="screen on" id="login">
+  <div class="statusbar">
+    <div>13:32 <span class="loc"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2 11l20-8-8 20-2-8z"/></svg></span></div>
+    <div class="sb-right">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
+      <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><rect x="1" y="1.5" width="22" height="11" rx="3" stroke="#fff" opacity=".4"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="24.5" y="5" width="2" height="4" rx="1" fill="#fff" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="login">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="name">larp<b>bank</b></div>
+      <div class="access"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M21 9c-3 1-6 1.2-9 1.2S6 10 3 9l-.5 1.9c2 .7 4 1 6 1.1l-.8 8 1.9.3.9-6.3h1l.9 6.3 1.9-.3-.8-8c2-.1 4-.4 6-1.1z"/></svg></div>
+    </div>
+
+    <div class="welcome">Dobrodošli, !</div>
+
+    <div class="dots" id="dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <div class="hint" id="hint">Vnesite vaš 4-mestni prijavni PIN</div>
+
+    <div class="linkrow">
+      <button class="linkbtn" id="showbtn" onclick="toggleShow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg> <span>PRIKAŽI</span></button>
+      <button class="linkbtn">POZABLJEN PIN?</button>
+    </div>
+
+    <button class="loadbtn" id="loadbtn" onclick="submitPin()">
+      <div class="spinner"></div><span class="lbl">PRIJAVA</span>
+    </button>
+
+    <div class="pad">
+      <button class="key" onclick="tap('1')">1</button>
+      <button class="key" onclick="tap('2')">2</button>
+      <button class="key" onclick="tap('3')">3</button>
+      <button class="key" onclick="tap('4')">4</button>
+      <button class="key" onclick="tap('5')">5</button>
+      <button class="key" onclick="tap('6')">6</button>
+      <button class="key" onclick="tap('7')">7</button>
+      <button class="key" onclick="tap('8')">8</button>
+      <button class="key" onclick="tap('9')">9</button>
+      <button class="key icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 10v1M15 10v1M9 15c1.5 1.3 4.5 1.3 6 0"/></svg></button>
+      <button class="key" onclick="tap('0')">0</button>
+      <button class="key icon" onclick="del()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 5H8L2 12l6 7h13a1 1 0 001-1V6a1 1 0 00-1-1z"/><path d="M15 9l-5 6M10 9l5 6"/></svg></button>
+    </div>
+
+    <div class="botrow">
+      <button class="botbtn">⁎⁎⁎ ENKRATNO GESLO</button>
+      <button class="botbtn">VEČ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="screen" id="dash">
+  <div class="statusbar">
+    <div>13:32 <span class="loc"><svg viewBox="0 0 24 24" fill="#fff"><path d="M2 11l20-8-8 20-2-8z"/></svg></span></div>
+    <div class="sb-right">
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="#fff"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
+      <svg width="28" height="14" viewBox="0 0 28 14" fill="none"><rect x="1" y="1.5" width="22" height="11" rx="3" stroke="#fff" opacity=".4"/><rect x="3" y="3.5" width="16" height="7" rx="1.5" fill="#fff"/><rect x="24.5" y="5" width="2" height="4" rx="1" fill="#fff" opacity=".4"/></svg>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dashhead">
+      <div class="title" onclick="logout()" title="Odjava">LarpBank</div>
+      <div class="icons">
+        <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M21 9c-3 1-6 1.2-9 1.2S6 10 3 9l-.5 1.9c2 .7 4 1 6 1.1l-.8 8 1.9.3.9-6.3h1l.9 6.3 1.9-.3-.8-8c2-.1 4-.4 6-1.1z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab promo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 5.4 5.6.5-4.2 3.8 1.2 5.8L12 15.9 7 17.5l1.2-5.8L4 7.9l5.6-.5z"/></svg>UGODNOSTI</button>
+      <button class="tab on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 8h20zM4 10h3v7H4zm6.5 0h3v7h-3zM17 10h3v7h-3zM2 19h20v2H2z"/></svg>RAČUNI</button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>KARTICE</button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9 2 7 4 7 7v2H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7c0-3-2-5-5-5z"/></svg>VAR…</button>
+    </div>
+    <div class="notice">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+      <span>Imate nov e-račun</span>
+      <button class="x" onclick="this.closest('.notice').remove()">✕</button>
+    </div>
+    <div class="acct">
+      <div class="top">
+        <div>
+          <div class="aname">TRR PO/SP (EUR)</div>
+          <div class="iban">SI56 1234 5678 9012 345</div>
+        </div>
+        <div class="eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/><path d="M2 2l20 20"/></svg></div>
+      </div>
+      <div class="type">POSLOVNI RAČUN</div>
+      <div class="bal">12.345,67 <small>EUR</small></div>
+      <div class="avail">Razpoložljivo: <b>12.500,00 EUR</b></div>
+      <div class="actions">
+        <button class="btn-pay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
+        <button class="btn-opt">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+      </div>
+    </div>
+    <div class="banner">
+      <div class="tag">PRIPOROČITE NAS</div>
+      <button class="x" onclick="this.closest('.banner').remove()">✕</button>
+      <div class="btxt">Priporočite nas in prejmete lahko do 400 €!</div>
+    </div>
+    <div class="tx">
+      <div class="txrow"><div><div class="nm">KAVARNA CENTRAL</div><div class="dt">18. 12. 2026</div></div><div class="amt">-4,20 EUR</div></div>
+      <div class="txrow"><div><div class="nm">TRGOVINA DEMO</div><div class="dt">18. 12. 2026</div></div><div class="amt">-36,90 EUR</div></div>
+      <div class="txrow"><div><div class="nm">BENCINSKI SERVIS</div><div class="dt">18. 12. 2026</div></div><div class="amt">-62,15 EUR</div></div>
+    </div>
+    <button class="showall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>PRIKAŽI VSE TRANSAKCIJE</button>
+    <div class="navbar">
+      <div class="navitem on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Domov</div>
+      <div class="navitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l3-5h12l3 5M3 9v9a2 2 0 002 2h14a2 2 0 002-2V9M3 9h18M8 13h8"/></svg>Zahteve</div>
+      <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>Plačaj</div>
+      <div class="navitem"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>Nabiralnik</div>
+      <div class="navitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.3l2-1.6-2-3.4-2.4 1a7 7 0 00-2.2-1.3L14 2h-4l-.3 2.4a7 7 0 00-2.2 1.3l-2.4-1-2 3.4 2 1.6a7 7 0 000 2.6l-2 1.6 2 3.4 2.4-1a7 7 0 002.2 1.3L10 22h4l.3-2.4a7 7 0 002.2-1.3l2.4 1 2-3.4-2-1.6A7 7 0 0019 12z"/></svg>Nastavitve</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const PIN = "8484";
+  const KEY = "larpbank_authed";
+  let pin = "", reveal = false, busy = false;
+
+  const dots = document.querySelectorAll('#dots .dot');
+  const hint = document.getElementById('hint');
+  const loadbtn = document.getElementById('loadbtn');
+
+  function store(v){ try{ v===null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY,v); }catch(e){} }
+  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+
+  function render(){
+    dots.forEach((d,i)=>{
+      d.classList.toggle('fill', i<pin.length);
+      d.textContent = (reveal && i<pin.length) ? pin[i] : '';
+    });
+  }
+  function tap(n){
+    if(busy || pin.length>=PIN.length) return;
+    hint.classList.remove('bad'); document.getElementById('dots').classList.remove('err');
+    pin += n; render();
+    if(pin.length===PIN.length) setTimeout(submitPin, 180);
+  }
+  function del(){ if(busy) return; pin = pin.slice(0,-1); render(); }
+  function toggleShow(){ reveal=!reveal; document.querySelector('#showbtn span').textContent = reveal?'SKRIJ':'PRIKAŽI'; render(); }
+
+  function submitPin(){
+    if(busy || pin.length<PIN.length) return;
+    busy = true; loadbtn.classList.add('loading');
+    setTimeout(()=>{
+      loadbtn.classList.remove('loading'); busy = false;
+      if(pin === PIN){ store("1"); goDash(); }
+      else{
+        const dw = document.getElementById('dots');
+        dw.classList.add('err','shake');
+        hint.textContent = 'Napačen PIN. Poskusite znova.'; hint.classList.add('bad');
+        setTimeout(()=>dw.classList.remove('shake'), 420);
+        pin = ''; render();
+      }
+    }, 650);
+  }
+
+  function goDash(){
+    document.getElementById('login').classList.remove('on');
+    document.getElementById('dash').classList.add('on');
+    window.scrollTo(0,0);
+  }
+  function logout(){
+    store(null); pin=''; render();
+    hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
+    document.getElementById('dash').classList.remove('on');
+    document.getElementById('login').classList.add('on');
+  }
+
+  // open straight to dashboard if already signed in on this device
+  if(stored()==="1") goDash();
+
+  // PWA service worker (fails silently where the sandbox blocks it)
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', ()=>{
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    });
+  }
+</script>
+</body>
+</html>

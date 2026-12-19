@@ -153,10 +153,10 @@
   /* ============ SPLASH / LOADING ============ */
   #splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
   #splash.out{opacity:0;pointer-events:none}
-  #splash .brand{margin:0;flex-direction:column;gap:14px}
-  #splash .logo{width:84px;height:84px}
-  #splash .logo::after{width:27px;height:27px;top:17px;left:27px}
-  #splash .name{font-size:34px}
+  #splash .brand{margin:0;height:auto;flex-direction:column;gap:16px}
+  #splash .logo{width:88px;height:88px}
+  #splash .logo::after{width:30px;height:30px;top:17px;left:29px}
+  #splash .name{font-size:38px}
   .dash .scroll > *{transition:opacity .35s ease}
   .dash.loading .scroll > *{opacity:0}
   .dash .dspin{display:none;position:fixed;left:50%;top:50%;margin:-11px 0 0 -11px;color:#a3a5ab}

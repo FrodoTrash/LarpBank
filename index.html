@@ -9,6 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#16171b">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-440x956.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-402x874.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-430x932.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash-393x852.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -52,7 +56,7 @@
 
   .welcome{text-align:center;font-size:22px;font-weight:700;color:#c9cbd1;margin-top:42px}
 
-  .dots{display:flex;justify-content:center;gap:30px;margin-top:38px}
+  .dots{display:flex;justify-content:center;gap:22px;margin-top:38px}
   .dot{width:16px;height:16px;border-radius:50%;background:#3a3c43;transition:.15s;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#13260b}
   .dot.fill{background:var(--green)}
   .dots.err .dot{background:#d9534f66}
@@ -68,8 +72,12 @@
 
   .loadbtn{margin-top:auto;background:var(--green);border:0;border-radius:18px;padding:22px;color:#13260b;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;min-height:96px;justify-content:center;letter-spacing:.4px}
   .loadbtn[disabled]{opacity:.9}
-  .spinner{width:26px;height:26px;border:3px solid #18300e55;border-top-color:#1f3a12;border-radius:50%;animation:spin 1s linear infinite;display:none}
+  .spinner{display:none}
+  .ios-spin{position:relative;width:22px;height:22px}
+  .ios-spin i{position:absolute;left:50%;top:0;width:2.4px;height:6.4px;margin-left:-1.2px;border-radius:2px;background:currentColor;transform-origin:50% 11px;animation:spoke .8s linear infinite}
+  @keyframes spoke{from{opacity:1}to{opacity:.18}}
   .loadbtn.loading .spinner{display:block}
+  .login.busy .pad,.login.busy .botrow,.login.busy .linkrow{opacity:.5;pointer-events:none}
   .loadbtn.loading .lbl{display:none}
 
   .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
@@ -151,7 +159,7 @@
   #fid{--iy:11px;--ih:37px;--k:.48;position:fixed;inset:0;z-index:50;display:none;pointer-events:none}
   #fid.on{display:block}
   #fid .dim{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .35s}
-  #fid.play .dim{opacity:.1}
+  #fid.play .dim{opacity:0}
   #fid .lot{position:absolute;left:50%;width:440px;height:370px;transform-origin:0 0;opacity:0;transition:opacity .08s;
     transform:translate(calc(-219.5px * var(--k)), calc(var(--iy) + (var(--ih) - 74px * var(--k)) / 2 - 40px * var(--k))) scale(var(--k))}
   #fid.play .lot{opacity:1}
@@ -159,6 +167,17 @@
   #fid .lot svg{display:block}
   .loadbtn.loading .lbl2{display:block}
   .lbl2{display:none;font-size:15px;font-weight:400;letter-spacing:0;color:#1d2a15}
+  /* ============ SPLASH / LOADING ============ */
+  #splash{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .35s ease}
+  #splash.out{opacity:0;pointer-events:none}
+  #splash .brand{margin:0;flex-direction:column;gap:14px}
+  #splash .logo{width:84px;height:84px}
+  #splash .logo::after{width:27px;height:27px;top:17px;left:27px}
+  #splash .name{font-size:34px}
+  .dash .scroll > *{transition:opacity .35s ease}
+  .dash.loading .scroll > *{opacity:0}
+  .dash .dspin{display:none;position:fixed;left:50%;top:50%;margin:-11px 0 0 -11px;color:#a3a5ab}
+  .dash.loading .dspin{display:block}
   /* ============ SETTINGS ============ */
   .back{background:none;border:0;color:#7cc957;width:36px;height:36px;display:flex;align-items:center;cursor:pointer}
   .back svg{width:24px;height:24px}
@@ -190,6 +209,9 @@
 </head>
 <body>
 
+<!-- ===================== SPLASH ===================== -->
+<div id="splash"><div class="brand"><div class="logo"></div><div class="name">larp<b>bank</b></div></div></div>
+
 <!-- ===================== LOGIN ===================== -->
 <div class="screen on" id="login">
 
@@ -203,10 +225,10 @@
     <div class="welcome" id="welcome">Dobrodošli!</div>
 
     <div class="dots" id="dots">
-      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
     </div>
 
-    <div class="hint" id="hint">Vnesite vaš 4-mestni prijavni PIN</div>
+    <div class="hint" id="hint">Vnesite vaš 6-mestni prijavni PIN</div>
 
     <div class="linkrow">
       <button class="linkbtn" id="showbtn" onclick="toggleShow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg> <span>PRIKAŽI</span></button>
@@ -214,7 +236,7 @@
     </div>
 
     <button class="loadbtn" id="loadbtn" onclick="submitPin()">
-      <div class="spinner"></div><span class="lbl">PRIJAVA</span><span class="lbl2">Nalaganje...</span>
+      <div class="spinner ios-spin" style="color:#24331c"><i style="transform:rotate(0deg);animation-delay:-0.8s"></i><i style="transform:rotate(45deg);animation-delay:-0.7s"></i><i style="transform:rotate(90deg);animation-delay:-0.6s"></i><i style="transform:rotate(135deg);animation-delay:-0.5s"></i><i style="transform:rotate(180deg);animation-delay:-0.4s"></i><i style="transform:rotate(225deg);animation-delay:-0.3s"></i><i style="transform:rotate(270deg);animation-delay:-0.2s"></i><i style="transform:rotate(315deg);animation-delay:-0.1s"></i></div><span class="lbl">PRIJAVA</span><span class="lbl2">Nalaganje...</span>
     </button>
 
     <div class="pad">
@@ -255,6 +277,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h13v9H7l-4 3.5zM18 8h3v12.5L17.5 17H8v-3h10z"/></svg>
       </div>
     </div>
+    <div class="ios-spin dspin"><i style="transform:rotate(0deg);animation-delay:-0.8s"></i><i style="transform:rotate(45deg);animation-delay:-0.7s"></i><i style="transform:rotate(90deg);animation-delay:-0.6s"></i><i style="transform:rotate(135deg);animation-delay:-0.5s"></i><i style="transform:rotate(180deg);animation-delay:-0.4s"></i><i style="transform:rotate(225deg);animation-delay:-0.3s"></i><i style="transform:rotate(270deg);animation-delay:-0.2s"></i><i style="transform:rotate(315deg);animation-delay:-0.1s"></i></div>
     <div class="scroll">
       <div class="tabs">
         <button class="tab promo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4l1.6 4.4L15 10l-4.4 1.6L9 16l-1.6-4.4L3 10l4.4-1.6z"/><path d="M18 3v4M16 5h4M18 15v4M16 17h4"/></svg>UGODNOSTI</button>
@@ -353,7 +376,7 @@
 </div>
 
 <script>
-  const PIN = "8484";
+  const PIN = "848484";
   let pin = "", reveal = false, busy = false;
 
   const dots = document.querySelectorAll('#dots .dot');
@@ -381,7 +404,7 @@
     busy = true; loadbtn.classList.add('loading');
     setTimeout(()=>{
       loadbtn.classList.remove('loading'); busy = false;
-      if(pin === PIN){ goDash(); }
+      if(pin === PIN){ goDash(900); }
       else{
         const dw = document.getElementById('dots');
         dw.classList.add('err','shake');
@@ -485,15 +508,20 @@
   }
   function resetAll(){ if(!confirm('Ponastavim vse na privzete vrednosti?')) return; D = JSON.parse(JSON.stringify(DEFAULTS)); save(); openSettings(); }
 
-  function goDash(){
+  let dashTimer = 0;
+  function goDash(loadMs){
     document.body.classList.add('in-dash');
     renderBal(); show('dash');
     window.scrollTo(0,0);
+    const d = document.querySelector('#dash .dash');
+    clearTimeout(dashTimer);
+    if(loadMs){ d.classList.add('loading'); dashTimer = setTimeout(()=> d.classList.remove('loading'), loadMs); }
+    else d.classList.remove('loading');
   }
   function logout(){
     pin=''; render();
     document.body.classList.remove('in-dash');
-    hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
+    hint.textContent = 'Vnesite vaš 6-mestni prijavni PIN'; hint.classList.remove('bad');
     show('login');
   }
 
@@ -505,24 +533,53 @@
     if(w === 402 || w === 440) f.setProperty('--iy','14px');
     const svg = document.getElementById('fidsvg'); if(svg && svg.pauseAnimations){ svg.pauseAnimations(); svg.setCurrentTime(0.2); }
   })();
-  function faceId(){
-    if(fidBusy || busy) return;
-    fidBusy = true;
+  // Timing taken from a screen recording of a real banking app opening:
+  // logo splash -> login already "loading" -> Face ID at ~1.4s (~1.35s long)
+  // -> ~2.5s more loading -> dashboard shell with spinner -> content.
+  let runId = 0;
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  function setBusy(on){ loadbtn.classList.toggle('loading', on); document.querySelector('.login').classList.toggle('busy', on); }
+  function playFaceId(){
     const f = document.getElementById('fid'), svg = document.getElementById('fidsvg');
-    loadbtn.classList.add('loading');
-    const step = (ms, fn) => new Promise(r => setTimeout(()=>{ fn(); r(); }, ms));
-    // play the island-sized section: 0.2s (pill) -> 2.1s (check collapsing back)
-    try{ svg.setCurrentTime(0.2); svg.unpauseAnimations(); }catch(e){}
-    f.className = 'on';
-    requestAnimationFrame(()=> f.className = 'on play');
-    step(1880, ()=> f.className = 'on play fade')
-      .then(()=> step(170, ()=> { try{ svg.pauseAnimations(); svg.setCurrentTime(0.2); }catch(e){} f.className = ''; fidBusy = false; loadbtn.classList.remove('loading'); goDash(); }));
+    const T0 = 0.2, T1 = 2.08, RATE = 1.4;           // island-sized section of the source art, played faster
+    return new Promise(done => {
+      try{ svg.pauseAnimations(); svg.setCurrentTime(T0); }catch(e){}
+      f.className = 'on play';
+      const start = performance.now();
+      const tick = (now) => {
+        const t = T0 + (now - start) / 1000 * RATE;
+        try{ svg.setCurrentTime(Math.min(t, T1)); }catch(e){}
+        if(t >= T1 - 0.12 && !f.classList.contains('fade')) f.classList.add('fade');
+        if(t < T1) requestAnimationFrame(tick);
+        else setTimeout(()=>{ f.className = ''; try{ svg.setCurrentTime(T0); }catch(e){} done(); }, 140);
+      };
+      requestAnimationFrame(tick);
+    });
   }
-  function lock(){
+  async function faceId(){
+    if(fidBusy || busy) return;
+    fidBusy = true; const id = ++runId;
+    setBusy(true);
+    await playFaceId();
+    if(id !== runId){ fidBusy = false; return; }
+    dots.forEach(d=>d.classList.add('fill'));
+    await wait(2500);
+    if(id !== runId){ fidBusy = false; return; }
+    fidBusy = false; setBusy(false);
+    dots.forEach(d=>d.classList.remove('fill'));
+    goDash(900);
+  }
+  async function lock(fromLaunch){
+    runId++; fidBusy = false;
     pin=''; render(); hidden = false; showAll = false;
-    hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
+    hint.textContent = 'Vnesite vaš 6-mestni prijavni PIN'; hint.classList.remove('bad');
     document.body.classList.remove('in-dash'); show('login');
-    setTimeout(faceId, 450);
+    setBusy(true);
+    const sp = document.getElementById('splash');
+    if(fromLaunch){ await wait(450); sp.classList.add('out'); await wait(900); }
+    else await wait(1200);
+    setBusy(false);
+    faceId();
   }
   let hiddenAt = 0;
   document.addEventListener('visibilitychange', ()=>{
@@ -530,10 +587,10 @@
     else if(hiddenAt && Date.now() - hiddenAt > 1500 && !document.getElementById('login').classList.contains('on')) lock();
   });
   window.addEventListener('pageshow', e => { if(e.persisted) lock(); });
-  lock();
+  lock(true);
 
   // ---------- app behaviour ----------
-  const VERSION = "v9";
+  const VERSION = "v10";
   document.getElementById('ver').textContent = VERSION;
   // block pinch / double-tap zoom (iOS ignores user-scalable=no)
   ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));

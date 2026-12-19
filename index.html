@@ -14,6 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LarpBank">
 <style>
+  @font-face{font-family:Lato;font-weight:400;font-display:block;src:url(fonts/lato-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Lato;font-weight:400;font-display:block;src:url(fonts/lato-400-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Lato;font-weight:700;font-display:block;src:url(fonts/lato-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Lato;font-weight:700;font-display:block;src:url(fonts/lato-700-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:Lato;font-weight:900;font-display:block;src:url(fonts/lato-900-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:Lato;font-weight:900;font-display:block;src:url(fonts/lato-900-ext.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
   :root{
     --bg:#16171b;--card:#26282d;--line:#34363d;--txt:#f3f4f6;
     --muted:#9a9ca3;--muted2:#6f717a;--green:#84c44a;--green-txt:#86c44a;--orange:#ef8a2b;
@@ -26,7 +32,7 @@
   img,svg{-webkit-user-drag:none}
   html:has(body.in-dash){background:#1f2024}
   body{
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+    font-family:Lato,-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--bg);color:var(--txt);min-height:100vh;
     padding-top:env(safe-area-inset-top);
   }
@@ -97,15 +103,17 @@
   .notice .x{color:#f08a2e;font-size:20px;line-height:1;cursor:pointer;background:none;border:0;padding:4px}
   .acct{margin:0 14px 8px;background:#2b2d32;border-radius:12px;padding:18px 14px 14px}
   .acct .top{display:flex;justify-content:space-between;align-items:flex-start}
-  .acct .aname{font-size:17px;font-weight:800;color:#eceef2}
-  .acct .iban{font-size:15px;color:#a3a5ab;margin-top:2px;letter-spacing:.2px}
+  .acct .aname{font-size:17px;font-weight:900;color:#eceef2}
+  .acct .iban{font-size:15px;color:#a3a5ab;margin-top:1px}
   .acct .eye{width:30px;height:30px;border-radius:50%;background:#3c3e44;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;margin:2px 3px 0 0}
   .acct .eye svg{width:17px;height:17px}
-  .acct .type{color:#f08a2e;font-size:11px;font-weight:800;letter-spacing:.2px;margin-top:16px;display:flex;align-items:center;gap:8px}
+  .acct .type{color:#f08a2e;font-size:11px;font-weight:900;margin-top:14px;display:flex;align-items:center;gap:8px}
   .acct .type::after{content:"";flex:1;height:1px;background:#3d3f45}
-  .acct .bal{font-size:30px;font-weight:800;margin-top:14px;letter-spacing:-.3px;min-height:40px;display:flex;align-items:baseline;gap:6px}
-  .acct .bal small{font-size:17px;font-weight:700}
-  .acct .avail{color:#d5d7dc;font-size:14px;margin-top:20px}
+  .acct .bal{font-size:43px;font-weight:400;margin-top:8px;letter-spacing:-.2px;line-height:1.15;display:flex;align-items:baseline;gap:6px;color:#f3f4f6}
+  .acct .bal.hid{font-size:30px;font-weight:700;letter-spacing:2px;margin:14px 0 10px}
+  .acct .bal small{font-size:19px;font-weight:700;letter-spacing:0}
+  .acct .avail{color:#d5d7dc;font-size:14.5px;margin-top:8px}
+  .acct .avail b{font-weight:900;color:#eceef2}
   .acct .actions{display:flex;gap:8px;margin-top:12px}
   .acct .actions button{flex:1;border:0;border-radius:9px;height:30px;font-size:12px;font-weight:700;letter-spacing:.1px;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;font-family:inherit}
   .btn-pay{background:#7cc957;color:#1d2a15}
@@ -126,9 +134,9 @@
   .txcard{margin:0 14px 10px;background:#2b2d32;border-radius:12px;padding:4px 14px 14px}
   .txrow{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 0 14px;border-bottom:1px solid #3d3f45}
   .txrow:last-of-type{border-bottom:0}
-  .txrow .nm{font-size:14px;font-weight:400;color:#e7e8ec;letter-spacing:.1px}
-  .txrow .dt{font-size:12px;color:#a3a5ab;margin-top:6px}
-  .txrow .amt{font-size:15px;font-weight:800;white-space:nowrap;padding-left:10px;color:#eceef2}
+  .txrow .nm{font-size:14.5px;font-weight:400;color:#e7e8ec}
+  .txrow .dt{font-size:12.5px;color:#a3a5ab;margin-top:5px}
+  .txrow .amt{font-size:15.5px;font-weight:900;white-space:nowrap;padding-left:10px;color:#eceef2}
   .txrow .amt.plus{color:#7cc957}
   .showall{width:100%;margin-top:4px;background:#3c3e44;border:0;border-radius:9px;height:30px;color:#e7e8ec;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:inherit}
   .showall svg{width:14px;height:14px}
@@ -137,6 +145,26 @@
   .navitem.on{color:#7cc957}
   .navitem svg{width:24px;height:24px}
   .badge{position:absolute;top:-6px;left:calc(50% + 4px);background:#f08a2e;color:#fff;font-size:12px;font-weight:500;padding:0 6px;border-radius:999px;line-height:16px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* ============ FACE ID ============ */
+  #fid{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none}
+  #fid.on{display:flex}
+  #fid .hud{width:158px;height:158px;border-radius:28px;background:rgba(58,58,62,.72);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;transform:scale(.86);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.3,1.2)}
+  #fid.show .hud{opacity:1;transform:scale(1)}
+  #fid.out .hud{opacity:0;transform:scale(1.04);transition:opacity .3s ease,transform .3s ease}
+  #fid .glyph{width:64px;height:64px;overflow:visible}
+  #fid .lbl{color:#fff;font:600 15px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.2px}
+  #fid .corners,#fid .face{transform-origin:32px 32px;transition:opacity .25s,transform .35s cubic-bezier(.4,0,.2,1)}
+  #fid .ring{stroke-dasharray:170;stroke-dashoffset:170;opacity:0;transform-origin:32px 32px;transition:opacity .2s}
+  #fid .check{stroke-dasharray:40;stroke-dashoffset:40;opacity:0}
+  #fid.scan .face{animation:look 1s ease-in-out}
+  @keyframes look{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,-1px)}50%{transform:translate(3px,1px)}75%{transform:translate(0,-2px)}}
+  #fid.spin .corners{opacity:0;transform:scale(.82) rotate(45deg)}
+  #fid.spin .face{opacity:0;transform:scale(.7)}
+  #fid.spin .ring{opacity:1;stroke-dashoffset:120;animation:spin .7s linear infinite}
+  #fid.ok .ring{animation:none;opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .3s ease}
+  #fid.ok .check{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .32s ease .12s}
+  #fid.ok .corners,#fid.ok .face{opacity:0}
   /* ============ SETTINGS ============ */
   .back{background:none;border:0;color:#7cc957;width:36px;height:36px;display:flex;align-items:center;cursor:pointer}
   .back svg{width:24px;height:24px}
@@ -178,7 +206,7 @@
       <div class="access"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="4" r="2"/><path d="M21 9c-3 1-6 1.2-9 1.2S6 10 3 9l-.5 1.9c2 .7 4 1 6 1.1l-.8 8 1.9.3.9-6.3h1l.9 6.3 1.9-.3-.8-8c2-.1 4-.4 6-1.1z"/></svg></div>
     </div>
 
-    <div class="welcome">Dobrodošli, !</div>
+    <div class="welcome" id="welcome">Dobrodošli!</div>
 
     <div class="dots" id="dots">
       <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
@@ -205,7 +233,7 @@
       <button class="key" onclick="tap('7')">7</button>
       <button class="key" onclick="tap('8')">8</button>
       <button class="key" onclick="tap('9')">9</button>
-      <button class="key icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 10v1M15 10v1M9 15c1.5 1.3 4.5 1.3 6 0"/></svg></button>
+      <button class="key icon" onclick="faceId()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2"/><path d="M9 10v1M15 10v1M9 15c1.5 1.3 4.5 1.3 6 0"/></svg></button>
       <button class="key" onclick="tap('0')">0</button>
       <button class="key icon" onclick="del()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 5H8L2 12l6 7h13a1 1 0 001-1V6a1 1 0 00-1-1z"/><path d="M15 9l-5 6M10 9l5 6"/></svg></button>
     </div>
@@ -214,6 +242,19 @@
       <button class="botbtn">⁎⁎⁎ ENKRATNO GESLO</button>
       <button class="botbtn">VEČ</button>
     </div>
+  </div>
+</div>
+
+<!-- ===================== FACE ID ===================== -->
+<div id="fid">
+  <div class="hud">
+    <svg class="glyph" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+      <g class="corners"><path d="M4 18V10a6 6 0 016-6h8M46 4h8a6 6 0 016 6v8M60 46v8a6 6 0 01-6 6h-8M18 60h-8a6 6 0 01-6-6v-8"/></g>
+      <g class="face"><path d="M22 23v5M42 23v5M32 23v13h-3M24 43c4.5 4 11.5 4 16 0"/></g>
+      <circle class="ring" cx="32" cy="32" r="27"/>
+      <path class="check" d="M20 33l8 8 16-17"/>
+    </svg>
+    <div class="lbl">Face ID</div>
   </div>
 </div>
 
@@ -250,11 +291,11 @@
             <div class="aname" id="aname"></div>
             <div class="iban" id="iban"></div>
           </div>
-          <div class="eye" onclick="toggleBal()"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11.2a4.2 4.2 0 110-8.4 4.2 4.2 0 010 8.4z"/><circle cx="12" cy="12" r="2"/></svg></div>
+          <div class="eye" id="eye" onclick="toggleBal()"></div>
         </div>
         <div class="type" id="atype"></div>
         <div class="bal" id="bal"></div>
-        <div class="avail">Razpoložljivo: <span id="avail"></span></div>
+        <div class="avail">Razpoložljivo: <b id="avail"></b></div>
         <div class="actions">
           <button class="btn-pay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
           <button class="btn-opt">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
@@ -297,6 +338,7 @@
         <label>Ime računa<input id="f-name"></label>
         <label>IBAN<input id="f-iban"></label>
         <label>Oznaka<input id="f-type"></label>
+        <label>Ime na prijavi (Dobrodošli, …!)<input id="f-greet" placeholder="npr. Matej"></label>
         <label>Dovoljena prekoračitev (EUR)<input id="f-limit" inputmode="decimal"></label>
         <div class="note">Stanje = vsota vseh transakcij spodaj. Razpoložljivo = stanje + prekoračitev.</div>
         <div class="sum">Trenutno stanje: <b id="s-bal"></b></div>
@@ -325,15 +367,12 @@
 
 <script>
   const PIN = "8484";
-  const KEY = "larpbank_authed";
   let pin = "", reveal = false, busy = false;
 
   const dots = document.querySelectorAll('#dots .dot');
   const hint = document.getElementById('hint');
   const loadbtn = document.getElementById('loadbtn');
 
-  function store(v){ try{ v===null ? localStorage.removeItem(KEY) : localStorage.setItem(KEY,v); }catch(e){} }
-  function stored(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
 
   function render(){
     dots.forEach((d,i)=>{
@@ -355,7 +394,7 @@
     busy = true; loadbtn.classList.add('loading');
     setTimeout(()=>{
       loadbtn.classList.remove('loading'); busy = false;
-      if(pin === PIN){ store("1"); goDash(); }
+      if(pin === PIN){ goDash(); }
       else{
         const dw = document.getElementById('dots');
         dw.classList.add('err','shake');
@@ -390,13 +429,19 @@
   const sorted = () => [...D.tx].sort((a,b)=> b.date.localeCompare(a.date) || b.id-a.id);
 
   let hidden = false, showAll = false;
+  const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11.2a4.2 4.2 0 110-8.4 4.2 4.2 0 010 8.4z"/><circle cx="12" cy="12" r="2"/></svg>';
+  const EYE_SHUT = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="none"/><path d="M4 20L20 4" stroke="#3c3e44" stroke-width="4.5"/><path d="M4 20L20 4"/></svg>';
   function txRow(t){ return `<div class="txrow"><div><div class="nm">${esc(t.name)}</div><div class="dt">${fdate(t.date)}</div></div><div class="amt${t.amt>0?' plus':''}">${t.amt>0?'+':''}${fmt(t.amt)} EUR</div></div>`; }
   function renderBal(){
     const bal = total(), av = bal + (+D.limit||0);
     document.getElementById('aname').textContent = D.name;
     document.getElementById('iban').textContent = D.iban;
     document.getElementById('atype').textContent = D.type;
-    document.getElementById('bal').innerHTML = hidden ? '****' : fmt(bal) + ' <small>EUR</small>';
+    const balEl = document.getElementById('bal');
+    balEl.classList.toggle('hid', hidden);
+    balEl.innerHTML = hidden ? '****' : fmt(bal) + ' <small>EUR</small>';
+    document.getElementById('eye').innerHTML = hidden ? EYE_OPEN : EYE_SHUT;
+    document.getElementById('welcome').textContent = D.greet ? `Dobrodošli, ${D.greet}!` : 'Dobrodošli!';
     document.getElementById('avail').textContent = hidden ? '****' : fmt(av) + ' EUR';
     const list = sorted();
     document.getElementById('txlist').innerHTML = (showAll ? list : list.slice(0,3)).map(txRow).join('');
@@ -411,7 +456,7 @@
   const $ = (id) => document.getElementById(id);
   function show(id){ document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on', x.id===id)); window.scrollTo(0,0); }
   function openSettings(){
-    $('f-name').value = D.name; $('f-iban').value = D.iban; $('f-type').value = D.type; $('f-limit').value = D.limit ? fmt(D.limit) : '';
+    $('f-name').value = D.name; $('f-iban').value = D.iban; $('f-type').value = D.type; $('f-greet').value = D.greet || ''; $('f-limit').value = D.limit ? fmt(D.limit) : '';
     resetForm(); renderSet(); show('settings');
   }
   function closeSettings(){ readAcct(); renderBal(); show('dash'); }
@@ -419,10 +464,11 @@
     D.name = $('f-name').value.trim() || DEFAULTS.name;
     D.iban = $('f-iban').value.trim();
     D.type = $('f-type').value.trim();
+    D.greet = $('f-greet').value.trim();
     const l = parseAmt($('f-limit').value); D.limit = isFinite(l) ? Math.abs(l) : 0;
     save();
   }
-  ['f-name','f-iban','f-type','f-limit'].forEach(id => $(id).addEventListener('change', ()=>{ readAcct(); renderSet(); }));
+  ['f-name','f-iban','f-type','f-greet','f-limit'].forEach(id => $(id).addEventListener('change', ()=>{ readAcct(); renderSet(); }));
   function setDir(d){ dir = d; $('t-in').classList.toggle('on', d>0); $('t-out').classList.toggle('on', d<0); }
   function resetForm(){
     editId = null; $('t-name').value = ''; $('t-amt').value = ''; $('t-date').value = new Date().toISOString().slice(0,10);
@@ -458,17 +504,43 @@
     window.scrollTo(0,0);
   }
   function logout(){
-    store(null); pin=''; render();
+    pin=''; render();
     document.body.classList.remove('in-dash');
     hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
     show('login');
   }
 
-  // open straight to dashboard if already signed in on this device
-  if(stored()==="1") goDash();
+  // ---------- Face ID (every open) ----------
+  let fidBusy = false;
+  function faceId(){
+    if(fidBusy || busy) return;
+    fidBusy = true;
+    const f = document.getElementById('fid');
+    f.className = 'on';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ f.className = 'on show scan'; }));
+    const step = (ms, fn) => new Promise(r => setTimeout(()=>{ fn(); r(); }, ms));
+    step(950, ()=> f.className = 'on show spin')
+      .then(()=> step(750, ()=> f.className = 'on show ok'))
+      .then(()=> step(650, ()=> f.className = 'on show ok out'))
+      .then(()=> step(260, ()=> { f.className = ''; fidBusy = false; dots.forEach(d=>d.classList.add('fill')); }))
+      .then(()=> step(140, ()=> { goDash(); dots.forEach(d=>d.classList.remove('fill')); }));
+  }
+  function lock(){
+    pin=''; render(); hidden = false; showAll = false;
+    hint.textContent = 'Vnesite vaš 4-mestni prijavni PIN'; hint.classList.remove('bad');
+    document.body.classList.remove('in-dash'); show('login');
+    setTimeout(faceId, 450);
+  }
+  let hiddenAt = 0;
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.visibilityState === 'hidden') hiddenAt = Date.now();
+    else if(hiddenAt && Date.now() - hiddenAt > 1500 && !document.getElementById('login').classList.contains('on')) lock();
+  });
+  window.addEventListener('pageshow', e => { if(e.persisted) lock(); });
+  lock();
 
   // ---------- app behaviour ----------
-  const VERSION = "v5";
+  const VERSION = "v6";
   document.getElementById('ver').textContent = VERSION;
   // block pinch / double-tap zoom (iOS ignores user-scalable=no)
   ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));

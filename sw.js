@@ -1,11 +1,17 @@
-const CACHE = 'larpbank-v5';
+const CACHE = 'larpbank-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './fonts/lato-400-latin.woff2',
+  './fonts/lato-400-ext.woff2',
+  './fonts/lato-700-latin.woff2',
+  './fonts/lato-700-ext.woff2',
+  './fonts/lato-900-latin.woff2',
+  './fonts/lato-900-ext.woff2'
 ];
 
 self.addEventListener('install', (e) => {

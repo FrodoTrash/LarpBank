@@ -84,10 +84,30 @@ async function lock(fromLaunch){
   setBusy(false);
   faceId();
 }
-let hiddenAt = 0;
-document.addEventListener('visibilitychange', ()=>{
-  if(document.visibilityState === 'hidden') hiddenAt = Date.now();
-  else if(hiddenAt && Date.now() - hiddenAt > 1500 && !document.getElementById('login').classList.contains('on')) lock();
-});
-window.addEventListener('pageshow', e => { if(e.persisted) lock(); });
-lock(true);
+// ---------- Re-lock: only after more than 30s in the background ----------
+// The timestamp lives in sessionStorage so a page reload (app update, or iOS
+// dropping the page) resumes too; force-closing the app starts at login.
+const LOCK_AFTER = 30000, AWAY_KEY = 'larpbank_away';
+function markAway(){
+  const cur = document.querySelector('.screen.on');
+  try{ sessionStorage.setItem(AWAY_KEY, JSON.stringify({t: Date.now(), screen: cur ? cur.id : 'login'})); }catch(e){}
+}
+function takeAway(){
+  try{ const a = JSON.parse(sessionStorage.getItem(AWAY_KEY)); sessionStorage.removeItem(AWAY_KEY); return a; }catch(e){ return null; }
+}
+function comeBack(){
+  const a = takeAway();
+  if(a && a.screen !== 'login' && Date.now() - a.t > LOCK_AFTER) lock();
+}
+document.addEventListener('visibilitychange', ()=> document.visibilityState === 'hidden' ? markAway() : comeBack());
+window.addEventListener('pagehide', markAway);
+window.addEventListener('pageshow', e => { if(e.persisted) comeBack(); });
+
+(function launch(){
+  const a = takeAway();
+  if(a && a.screen !== 'login' && Date.now() - a.t <= LOCK_AFTER){
+    document.getElementById('splash').classList.add('out');
+    goDash();
+    if(a.screen === 'settings') openSettings(); else show(a.screen);
+  } else lock(true);
+})();

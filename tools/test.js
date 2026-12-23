@@ -56,6 +56,15 @@ const server = http.createServer((req, res) => {
   await page.waitForTimeout(900);
   check('PIN 848484 unlocks', await on('dash'));
 
+  // background for N seconds, then return
+  const away = (sec) => page.evaluate((sec) => {
+    const set = (v) => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+    const real = Date.now; set('hidden'); Date.now = () => real() + sec * 1000; set('visible'); Date.now = real; delete document.visibilityState;
+  }, sec);
+  await page.click('#dash .navitem[data-nav=pay]');
+  await away(20); check('20s in background keeps the current screen', await on('pay'));
+  await page.reload(); check('reload resumes the current screen', await on('pay'));
+  await away(31); check('31s in background re-locks', await on('login'));
   check('no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''), errors.length === 0);
   console.log('screenshots:', OUT);
   await browser.close(); server.close(); process.exit(ok ? 0 : 1);

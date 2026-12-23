@@ -34,7 +34,7 @@ All `js/*.js` are classic scripts sharing globals (inline `onclick` handlers cal
 3. Commit, push to `main`. Pages deploys in ~1 min; the phone picks it up on next open/resume.
 
 ## iOS gotchas
-- Home Screen apps are resumed, not relaunched: `visibilitychange` drives re-lock and update checks.
+- Home Screen apps are resumed, not relaunched: `visibilitychange` drives update checks and the re-lock (only after >30 s away, `LOCK_AFTER` in `js/flow.js`).
 - Launch images and the icon are only read when the app is added to the Home Screen: changes need a re-add.
 - A web app can't use the real Face ID / Dynamic Island; the overlay is drawn on top of the island.
 - Data lives in the standalone app's own storage; deleting the icon wipes it.

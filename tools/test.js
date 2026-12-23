@@ -33,7 +33,16 @@ const server = http.createServer((req, res) => {
   check('dashboard reached ~5.7s after launch', await on('dash'));
   await page.waitForTimeout(1000); await shot('3-dash');
 
-  await page.click('text=Nastavitve');
+  await page.click('.btn-opt'); await page.waitForTimeout(600); await shot('5-sheet');
+  check('Možnosti sheet opens', await on('sheet'));
+  await page.click('.sx'); await page.waitForTimeout(500);
+  check('sheet closes', !(await on('sheet')));
+  await page.click('#dash .navitem[data-nav=pay]'); await page.waitForTimeout(200); await shot('6-pay');
+  check('Plačaj screen opens', await on('pay'));
+  await page.click('#pay .navitem[data-nav=dash]');
+  check('Domov returns to dashboard', await on('dash'));
+
+  await page.click('#dash .navitem:has-text("Nastavitve")');
   check('settings opens', await on('settings'));
   await page.fill('#t-name', 'test priliv'); await page.fill('#t-amt', '1.000,00');
   await page.click('#t-in'); await page.click('#t-save'); await shot('4-settings');

@@ -119,8 +119,8 @@
         <div class="bal" id="bal"></div>
         <div class="avail">Razpoložljivo: <b id="avail"></b></div>
         <div class="actions">
-          <button class="btn-pay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
-          <button class="btn-opt">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
+          <button class="btn-pay" onclick="openPay()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11l20-8-8 20-2-8z"/></svg>PLAČAJ</button>
+          <button class="btn-opt" onclick="openSheet()">MOŽNOSTI <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
         </div>
       </div>
 
@@ -138,14 +138,58 @@
     </div>
 
     <div class="navbar">
-      <div class="navitem on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>Domov</div>
+      <div class="navitem on" data-nav="dash" onclick="navTo('dash')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3z"/></svg>Domov</div>
       <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14l3 7v8a1 1 0 01-1 1H3a1 1 0 01-1-1v-8zm1.3 2L4.4 10.5H8.5c.4 1.4 1.8 2.5 3.5 2.5s3.1-1.1 3.5-2.5h4.1L17.7 6z"/></svg>Zahteve</div>
-      <div class="navitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 11.5l11-4.5-4.5 11-1.3-5.2z" fill="#1b1c20"/></svg>Plačaj</div>
+      <div class="navitem" data-nav="pay" onclick="navTo('pay')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 11.5l11-4.5-4.5 11-1.3-5.2z" fill="#1b1c20"/></svg>Plačaj</div>
       <div class="navitem"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 5.5l9.5 7.5 9.5-7.5M2.5 18.5l7-6.5M21.5 18.5l-7-6.5"/></svg>Nabiralnik</div>
       <div class="navitem" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
     </div>
   </div>
 </div>
+
+<!-- ===================== PLAČAJ ===================== -->
+<div class="screen" id="pay">
+  <div class="dash">
+    <div class="dashhead">
+      <div class="title" style="padding-left:25px">Plačaj</div>
+      <div class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h13v9H7l-4 3.5zM18 8h3v12.5L17.5 17H8v-3h10z"/></svg></div>
+    </div>
+    <div class="paybody">
+      <div class="psec">PLAČILA</div>
+      <div class="pgrid">
+        <button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm7 1.5V8h4.5zM7 11h7v1.6H7zm0 3.4h4v1.6H7z"/><circle cx="17" cy="17" r="4.2" fill="#1f2024"/><path d="M15.6 15.2l3.4 1.8-3.4 1.8z"/></svg></span><span>Domači UPN</span></button><button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8l4 4v11a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zm1 7h7v1.6H9zm0 3.4h7V14H9z"/><path d="M4 6v14a2 2 0 002 2h10v-2H6V6z"/></svg></span><span>Podvoji plačilo</span></button>
+        <button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1 17.9A8 8 0 014 12l5 5v1a2 2 0 002 2zm6.9-2.5A2 2 0 0016 16h-1v-3a1 1 0 00-1-1H8v-2h2a1 1 0 001-1V7h2a2 2 0 002-2v-.4a8 8 0 012.9 12.8z"/><circle cx="17.5" cy="17.5" r="4.2" fill="#1f2024"/><path d="M16.1 15.7l3.4 1.8-3.4 1.8z"/></svg></span><span>Plačilo v tujino</span></button><button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h13l-3-3 1.4-1.4L21 9l-5.6 5.4L14 13l3-3H4zm16 8H7l3 3-1.4 1.4L3 15l5.6-5.4L10 11l-3 3h13z" transform="scale(.9) translate(1.3 1.3)"/></svg></span><span>Prenos med računi</span></button>
+      </div>
+      <div class="psec">OSTALO</div>
+      <div class="pgrid">
+        <button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 12h4v9H1zm5 .5l3-1.5h5a1.5 1.5 0 010 3h-3v1h4l5-3a1.6 1.6 0 012 2.4L16 20H6z"/><path d="M9 2h12v8H9zm6 1.8a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z"/></svg></span><span>Nakaži mi</span></button><button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16v12H14l-2 3H4zm2 3v1.6h6V6zm0 3.4V11h4V9.4z"/><circle cx="16" cy="10" r="2.4"/><path d="M11 21c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5z"/></svg></span><span>Vzorci</span></button>
+        <button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6a6 6 0 015.7 7.9l1.5 1.5A8 8 0 0012 4zm0 14a6 6 0 01-5.7-7.9L4.8 8.6A8 8 0 0012 20v3l4-4-4-4z"/></svg></span><span>Menjalnica</span></button><button class="ptile" onclick="tapTile(this)"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm1 4v6h8V6zm0 8v1.6h8V14zm0 3v1.6h5V17z"/></svg></span><span>e-Dokumenti</span></button>
+      </div>
+    </div>
+    <div class="payact">
+      <button onclick="tapTile(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8V5a2 2 0 012-2h3M16 3h3a2 2 0 012 2v3M21 16v3a2 2 0 01-2 2h-3M8 21H5a2 2 0 01-2-2v-3"/><path d="M7 7h4v4H7zM13 7h4v4h-4zM7 13h4v4H7z" stroke-width="1.6"/><path d="M14 14h1M16 16h1M14 17h1M17 14h0" stroke-width="2"/></svg>SKENIRAJ</button>
+      <button onclick="tapTile(this)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-7.8 16.3C5.6 15.8 8.6 14.5 12 14.5s6.4 1.3 7.8 3.8A10 10 0 0012 2zm0 3.5a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z"/><circle cx="17.5" cy="17.5" r="4.8" fill="#7fcb65"/><circle cx="17.5" cy="17.5" r="4" fill="currentColor"/><path d="M16.2 15.6l3.4 1.9-3.4 1.9z" fill="#7fcb65"/></svg>NAKAZILO KONTAKTU</button>
+    </div>
+    <div class="navbar" data-clone="1"></div>
+  </div>
+</div>
+
+<!-- ===================== MOŽNOSTI (bottom sheet) ===================== -->
+<div id="sheet" onclick="if(event.target===this) closeSheet()">
+  <div class="sheet">
+    <div class="grab"></div>
+    <button class="sx" onclick="closeSheet()">✕</button>
+    <div class="stitle">Možnosti</div>
+    <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span>Poslovna podpora</button>
+    <button class="srowbtn" onclick="copyIban()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16.5" text-anchor="middle" font-family="Lato,sans-serif" font-weight="900" font-size="10.5" letter-spacing=".5">123</text></svg></span>Kopiraj IBAN številko</button>
+    <button class="srowbtn" onclick="closeSheet();setTimeout(openSettings,250)"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></span>Limiti in nastavitve</button>
+    <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v15a3 3 0 01-3 3H7a3 3 0 01-3-3v-2h2V4zm2 2v11h1v2a1 1 0 01-2 0v-0H6v0a1 1 0 001 1h8a1 1 0 001-1V4zm1.5 2.5h5v1.5h-5zm0 3h5V11h-5zm0 3h3V14h-3z"/></svg></span>Izpiski</button>
+    <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 12h4v9H1zm5 .5l3-1.5h5a1.5 1.5 0 010 3h-3v1h4l5-3a1.6 1.6 0 012 2.4L16 20H6z"/><path d="M9 2h12v8H9zm6 1.8a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z"/></svg></span>Napoved dviga</button>
+    <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 019 9h2.5l-3.5 4-3.5-4H19a7 7 0 00-11.9-5L5.7 5.6A9 9 0 0112 3zM5 12a7 7 0 0011.9 5l1.4 1.4A9 9 0 013 12H.5L4 8l3.5 4z"/><path d="M10.6 8h2.8l2.6 8h-1.9l-.5-1.7h-3.2l-.5 1.7H8zm.3 4.8h2.2L12 9.4z"/></svg></span>SEPA DB</button>
+    <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 019 9h2.5l-3.5 4-3.5-4H19a7 7 0 00-11.9-5L5.7 5.6A9 9 0 0112 3zM5 12a7 7 0 0011.9 5l1.4 1.4A9 9 0 013 12H.5L4 8l3.5 4z"/><path d="M10.6 8h2.8l2.6 8h-1.9l-.5-1.7h-3.2l-.5 1.7H8zm.3 4.8h2.2L12 9.4z"/></svg></span>Trajni nalogi</button>
+  </div>
+</div>
+<div id="toast"></div>
 
 <!-- ===================== SETTINGS ===================== -->
 <div class="screen" id="settings">
@@ -190,6 +234,7 @@
 <script src="js/data.js"></script>
 <script src="js/login.js"></script>
 <script src="js/settings.js"></script>
+<script src="js/pay.js"></script>
 <script src="js/flow.js"></script>
 <script src="js/app.js"></script>
 

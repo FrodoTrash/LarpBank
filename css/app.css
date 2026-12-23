@@ -100,7 +100,7 @@
   .acct .eye svg{width:17px;height:17px}
   .acct .type{color:#f08a2e;font-size:11px;font-weight:900;margin-top:14px;display:flex;align-items:center;gap:8px}
   .acct .type::after{content:"";flex:1;height:1px;background:#3d3f45}
-  .acct .bal{font-size:43px;font-weight:400;margin-top:8px;letter-spacing:-.2px;line-height:1.15;display:flex;align-items:baseline;gap:6px;color:#f3f4f6}
+  .acct .bal{font-size:43px;font-weight:700;margin-top:8px;letter-spacing:-.2px;line-height:1.15;display:flex;align-items:baseline;gap:6px;color:#f3f4f6}
   .acct .bal.hid{font-size:30px;font-weight:700;letter-spacing:2px;margin:14px 0 10px}
   .acct .bal small{font-size:19px;font-weight:700;letter-spacing:0}
   .acct .avail{color:#d5d7dc;font-size:14.5px;margin-top:8px}
@@ -161,6 +161,36 @@
   .dash.loading .scroll > *{opacity:0}
   .dash .dspin{display:none;position:fixed;left:50%;top:50%;margin:-11px 0 0 -11px;color:#a3a5ab}
   .dash.loading .dspin{display:block}
+  /* ============ PLAČAJ screen ============ */
+  .paybody{padding:22px 16px calc(190px + env(safe-area-inset-bottom))}
+  .psec{color:#b9bbc1;font-size:12px;font-weight:900;letter-spacing:.2px;margin:0 0 9px 16px}
+  .psec + .pgrid{margin-bottom:28px}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ptile{background:#2b2d32;border:0;border-radius:12px;height:76px;padding:11px 12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;color:#eceef2;font:700 15.5px Lato,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,background .12s}
+  .ptile:active,.srowbtn:active,.payact button:active{transform:scale(.97);background:#34363c}
+  .pic{width:32px;height:32px;border-radius:50%;background:#3c3e44;display:flex;align-items:center;justify-content:center;color:#7cc957}
+  .pic svg{width:18px;height:18px}
+  .payact{position:fixed;left:16px;right:16px;bottom:calc(70px + env(safe-area-inset-bottom));background:#2b2d32;border-radius:14px;padding:8px;display:flex;gap:8px;z-index:4;max-width:488px;margin:0 auto}
+  .payact button{flex:1;height:66px;border:0;border-radius:12px;background:#7fcb65;color:#1d2a15;font:700 13.5px Lato,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .12s}
+  .payact button:active{background:#73b95b}
+  .payact svg{width:24px;height:24px}
+
+  /* ============ MOŽNOSTI bottom sheet ============ */
+  #sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0);visibility:hidden;transition:background .3s,visibility 0s .35s}
+  #sheet.on{visibility:visible;background:rgba(0,0,0,.42);transition:background .3s}
+  .sheet{position:absolute;left:5px;right:5px;bottom:calc(5px + env(safe-area-inset-bottom) * .2);max-width:520px;margin:0 auto;background:#2a2c31;border-radius:44px;padding:23px 24px 26px;transform:translateY(110%);transition:transform .42s cubic-bezier(.2,.9,.25,1)}
+  #sheet.on .sheet{transform:translateY(0)}
+  .sheet.drag{transition:none}
+  .grab{width:86px;height:5px;border-radius:3px;background:#1c1d21;margin:0 auto}
+  .sx{position:absolute;right:20px;top:23px;width:32px;height:32px;border-radius:50%;border:0;background:#3a3c43;color:#f06b6b;font-size:16px;line-height:1;cursor:pointer}
+  .stitle{text-align:center;font-size:19.5px;font-weight:900;color:#eceef2;margin:22px 0 17px}
+  .srowbtn{display:flex;align-items:center;gap:17px;width:100%;height:55px;margin-top:9px;background:#30323a;border:0;border-radius:12px;padding:0 8px;color:#eceef2;font:700 16px Lato,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,background .12s}
+  .sic{width:38px;height:38px;border-radius:10px;background:#26282d;display:flex;align-items:center;justify-content:center;color:#7cc957;flex-shrink:0}
+  .sic svg{width:22px;height:22px}
+  .stitle + .srowbtn .sic{color:#d5d7dc}
+  #toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#3a3c43;color:#eceef2;font:700 14px Lato,sans-serif;padding:11px 18px;border-radius:12px;opacity:0;transition:opacity .25s,transform .25s;z-index:70;pointer-events:none;white-space:nowrap}
+  #toast.on{opacity:1;transform:translate(-50%,0)}
+
   /* ============ SETTINGS ============ */
   .back{background:none;border:0;color:#7cc957;width:36px;height:36px;display:flex;align-items:center;cursor:pointer}
   .back svg{width:24px;height:24px}

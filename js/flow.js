@@ -74,6 +74,7 @@ async function faceId(){
 async function lock(fromLaunch){
   runId++; fidBusy = false;
   pin=''; render(); hidden = false; showAll = false;
+  closeSheet();
   hint.textContent = 'Vnesite vaš 6-mestni prijavni PIN'; hint.classList.remove('bad');
   document.body.classList.remove('in-dash'); show('login');
   setBusy(true);

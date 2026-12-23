@@ -1,4 +1,4 @@
-// Nastavitve screen: edit account fields and transactions.
+// "Prilagodi domačo stran" screen (#settings), opened from the Nastavitve menu (#prefs): edit account fields and transactions.
 // Classic script: shares globals with the other js/*.js files (load order in index.html matters).
 
 // ---------- settings ----------
@@ -9,7 +9,7 @@ function openSettings(){
   $('f-name').value = D.name; $('f-iban').value = D.iban; $('f-type').value = D.type; $('f-greet').value = D.greet || ''; $('f-limit').value = D.limit ? fmt(D.limit) : '';
   resetForm(); renderSet(); show('settings');
 }
-function closeSettings(){ readAcct(); renderBal(); show('dash'); }
+function closeSettings(){ readAcct(); renderBal(); show('prefs'); }
 function readAcct(){
   D.name = $('f-name').value.trim() || DEFAULTS.name;
   D.iban = $('f-iban').value.trim();

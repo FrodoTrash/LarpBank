@@ -16,7 +16,8 @@ The UI text is in Slovenian.
 | `css/app.css` | All styles, in sections: base, login, dashboard, Face ID, splash/loading, settings. |
 | `js/data.js` | `DEFAULTS`, localStorage (`larpbank_data`), `fmt`/`parseAmt`/`fdate`, `renderBal()` for the dashboard. |
 | `js/login.js` | PIN pad. `PIN = "848484"`. |
-| `js/settings.js` | Nastavitve screen; `show(id)` switches screens. |
+| `js/settings.js` | Balance/transaction editor (`#settings`), reached via Nastavitve menu (`#prefs`, markup only) → "Prilagodi domačo stran"; `show(id)` switches screens. |
+| `js/ads.js` | Dashboard notice stack (swipe to dismiss) and promo carousel (scroll-snap). |
 | `js/inbox.js` | Nabiralnik screen. Messages are generated from today's date and the fake IBAN; push notifications come from `D.tx`. |
 | `js/pay.js` | Plačaj screen (tiles are decorative), Možnosti bottom sheet, `toast()`. Clones the dashboard nav into every `.navbar[data-clone]`. |
 | `js/flow.js` | Launch timeline + Face ID playback + re-lock on resume. Timings come from a screen recording of a real app. |

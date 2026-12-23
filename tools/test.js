@@ -42,11 +42,22 @@ const server = http.createServer((req, res) => {
   await page.click('#pay .navitem[data-nav=dash]');
   check('Domov returns to dashboard', await on('dash'));
 
-  await page.click('#dash .navitem:has-text("Nastavitve")');
+  await page.$eval('.slides', e => { e.scrollLeft = e.clientWidth; }); await page.waitForTimeout(300); await shot('9-ad2');
+  check('promo swipes to slide 2', await page.$$eval('.pg i', e => e.findIndex(i => i.classList.contains('on'))) === 1);
+  const n = await page.locator('#notice .in').first().boundingBox();
+  const swipe = async (dx) => { await page.mouse.move(n.x + 150, n.y + 20); await page.mouse.down(); await page.mouse.move(n.x + 150 + dx, n.y + 20, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(350); };
+  await swipe(-30); check('small notice drag snaps back', await page.locator('#notice .in').count() === 2);
+  await swipe(-160); check('notice swipe shows the next one', await page.locator('#notice .in').count() === 1);
+  await swipe(160); check('last notice swiped away', await page.locator('#notice').count() === 0);
+
+  await page.click('#dash .navitem[data-nav=prefs]'); await page.waitForTimeout(150); await shot('10-prefs');
+  check('Nastavitve menu opens', await on('prefs'));
+  await page.click('text=Prilagodi domačo stran');
   check('settings opens', await on('settings'));
   await page.fill('#t-name', 'test priliv'); await page.fill('#t-amt', '1.000,00');
   await page.click('#t-in'); await page.click('#t-save'); await shot('4-settings');
-  await page.click('.back');
+  await page.click('.back'); check('back returns to the menu', await on('prefs'));
+  await page.click('#prefs .navitem[data-nav=dash]');
   const bal = await page.textContent('#bal');
   check(`balance includes added tx (${bal.trim()})`, bal.includes('13.346,75'));
   check('data persists after reload', await page.reload().then(() => page.evaluate(() => total())) === 13346.75);

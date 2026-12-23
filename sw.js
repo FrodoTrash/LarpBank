@@ -1,11 +1,11 @@
 // Service worker: network-first for everything (so a deploy is picked up on the
 // next open and HTML/CSS/JS never mix versions), cache only as offline fallback.
 // Bump CACHE when the asset list changes; old caches are deleted on activate.
-const CACHE = 'larpbank-v13';
+const CACHE = 'larpbank-v14';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './css/app.css',
-  './js/data.js', './js/login.js', './js/settings.js', './js/inbox.js', './js/pay.js', './js/flow.js', './js/app.js',
+  './js/data.js', './js/login.js', './js/settings.js', './js/ads.js', './js/inbox.js', './js/pay.js', './js/flow.js', './js/app.js',
   './assets/faceid.svg',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './fonts/lato-400-latin.woff2', './fonts/lato-400-ext.woff2',

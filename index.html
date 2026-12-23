@@ -99,12 +99,9 @@
         <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>NALOŽBE</button>
       </div>
 
-      <div class="notice">
-        <div class="in">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14 2H6v20h12V6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div>
-          <span>Imate nov e-račun</span>
-          <button class="x" onclick="this.closest('.notice').remove()">✕</button>
-        </div>
+      <div class="notice" id="notice">
+        <div class="in"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14 2H6v20h12V6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div><span>Imate nov e-račun</span><button class="x" onclick="dropNotice(1)">✕</button></div>
+        <div class="in"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M14 2H6v20h12V6z"/><path d="M9 11h6M9 15h6M9 7h3"/></svg></div><span>Imate novo sporočilo</span><button class="x" onclick="dropNotice(1)">✕</button></div>
       </div>
 
       <div class="acct">
@@ -124,11 +121,13 @@
         </div>
       </div>
 
-      <div class="banner">
-        <div class="tag">PRIPOROČITE</div>
-        <button class="x" onclick="this.closest('.banner').remove()">✕</button>
-        <div class="btxt">Priporočite nas prijateljem in prejmite do 400 € nagrade.</div>
-        <div class="pg"><i></i><i></i></div>
+      <div class="banner" id="banner">
+        <div class="slides">
+          <div class="slide s1"><div class="tag">PRIPOROČITE</div><button class="x" onclick="dropSlide(this)">✕</button><div class="btxt">Priporočite nas prijateljem in prejmite do 400 € nagrade.</div></div>
+          <div class="slide s2"><div class="tag">VARČUJTE</div><button class="x" onclick="dropSlide(this)">✕</button><div class="btxt">Odprite varčevalni račun in začnite že z 10 € na mesec.</div></div>
+          <div class="slide s3"><div class="tag">NOVO</div><button class="x" onclick="dropSlide(this)">✕</button><div class="btxt">Naročite LarpBank kartico in prvo leto uporabljajte brezplačno.</div></div>
+        </div>
+        <div class="pg"></div>
       </div>
 
       <div class="txcard">
@@ -142,7 +141,7 @@
       <div class="navitem"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h14l3 7v8a1 1 0 01-1 1H3a1 1 0 01-1-1v-8zm1.3 2L4.4 10.5H8.5c.4 1.4 1.8 2.5 3.5 2.5s3.1-1.1 3.5-2.5h4.1L17.7 6z"/></svg>Zahteve</div>
       <div class="navitem" data-nav="pay" onclick="navTo('pay')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 11.5l11-4.5-4.5 11-1.3-5.2z" fill="#1b1c20"/></svg>Plačaj</div>
       <div class="navitem" data-nav="inbox" onclick="navTo('inbox')"><span class="badge">99+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="1"/><path d="M2.5 5.5l9.5 7.5 9.5-7.5M2.5 18.5l7-6.5M21.5 18.5l-7-6.5"/></svg>Nabiralnik</div>
-      <div class="navitem" onclick="openSettings()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
+      <div class="navitem" data-nav="prefs" onclick="navTo('prefs')"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z" transform="translate(-1 0)"/></svg>Nastavitve</div>
     </div>
   </div>
 </div>
@@ -203,6 +202,36 @@
   </div>
 </div>
 
+<!-- ===================== NASTAVITVE (menu) ===================== -->
+<div class="screen" id="prefs">
+  <div class="dash">
+    <div class="dashhead">
+      <div class="title" style="padding-left:25px">Nastavitve</div>
+      <div class="icons"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h13v9H7l-4 3.5zM18 8h3v12.5L17.5 17H8v-3h10z"/></svg></div>
+    </div>
+    <div class="prefbody">
+      <div class="psec">OSEBNO</div>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3.5a3.4 3.4 0 110 6.8 3.4 3.4 0 010-6.8zm0 14.3a7.5 7.5 0 01-6-3c.1-2 4-3.1 6-3.1s5.9 1.1 6 3.1a7.5 7.5 0 01-6 3z"/></svg></span><span class="pl">Osebni podatki</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1.5 1.5 0 00-1.5 1.5v.6A6 6 0 006.5 11v5L5 17.5V19h14v-1.5L17.5 16v-5a6 6 0 00-4-5.9v-.6A1.5 1.5 0 0012 3zM10 20h4a2 2 0 01-4 0z"/><path d="M5.5 3.5A9 9 0 002.5 10M18.5 3.5a9 9 0 013 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="pl">Obvestila</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 12l2 2 3.5-4"/></svg></span><span class="pl">Mobilni žeton in biometrija</span><span class="novo">NOVO</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 8v5M3 9.3l4 2.4M7 9.3l-4 2.4M12 8v5M10 9.3l4 2.4M14 9.3l-4 2.4M19 8v5M17 9.3l4 2.4M21 9.3l-4 2.4" stroke-width="1.7"/></svg></span><span class="pl">Enkratno geslo za spletno banko</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <div class="psec">MOŽNOSTI</div>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 9h19M2.5 15h19M12 2.5c-5.5 5.5-5.5 13.5 0 19M12 2.5c5.5 5.5 5.5 13.5 0 19"/></svg></span><span class="pl">Jezik</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="3.6" r="2.1"/><path d="M3 7.2h18v2.2h-6V22h-2.1v-6h-1.8v6H9V9.4H3z"/></svg></span><span class="pl">Dostopnost</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow" onclick="openSettings()"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M17 6h4M15 3.5v5M3 12h3M11 12h10M9 9.5v5M3 18h9M17 18h4M15 15.5v5"/></svg></span><span class="pl">Prilagodi domačo stran</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 5h20v8.5a5.5 5.5 0 00-8.5 4.5H2zm10 3.5a3 3 0 100 6 3 3 0 000-6z"/><circle cx="18.5" cy="18" r="4"/><path d="M16.7 18l1.3 1.3 2.3-2.5" fill="none" stroke="#3c3e44" stroke-width="1.3"/></svg></span><span class="pl">Privzeti račun za plačila</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5L3.5 5v6c0 5 3.5 9.5 8.5 11 .5-.2 1-.4 1.5-.6A6 6 0 0120.5 11V5z"/><circle cx="17.5" cy="17" r="4.6"/><circle cx="17.5" cy="15.7" r="1.3" fill="#3c3e44"/><path d="M15 19.3c.5-1.9 4.5-1.9 5 0z" fill="#3c3e44"/></svg></span><span class="pl">Zaupanja vredni prejemniki</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic red"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 2h8l5 5v13a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2zm7 1.5V8h4.5zM7.5 12h8v1.7h-8zm0 4h8v1.7h-8z"/></svg></span><span class="pl">Odstop od pogodbe</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <div class="psec">VEČ</div>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.250.2 2.450.57 3.570a1 1 0 01-.25 1z"/></svg></span><span class="pl">Kontaktni center</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow"><span class="pic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="8" r="3.8"/><path d="M1 19c0-3.6 3.1-5.3 7-5.3s7 1.7 7 5.3zM13 4.5a3.8 3.8 0 010 7 6 6 0 000-7zM16.5 19c0-2-.7-3.6-1.8-4.7 2.4.6 4.3 2 4.3 4.7zM19 6h1.7v2.3H23V10h-2.3v2.3H19V10h-2.3V8.3H19z"/></svg></span><span class="pl">Povabi in zasluži</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <button class="prow" onclick="logout()"><span class="pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H5v18h5M9 12h12M17 8l4 4-4 4"/></svg></span><span class="pl">Odjava</span><svg class="chev" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l6 6-6 6"/></svg></button>
+      <div class="note" style="text-align:center;margin-top:20px">LarpBank <span id="ver"></span></div>
+    </div>
+    <div class="navbar" data-clone="prefs"></div>
+  </div>
+</div>
+
 <!-- ===================== MOŽNOSTI (bottom sheet) ===================== -->
 <div id="sheet" onclick="if(event.target===this) closeSheet()">
   <div class="sheet">
@@ -211,7 +240,7 @@
     <div class="stitle">Možnosti</div>
     <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg></span>Poslovna podpora</button>
     <button class="srowbtn" onclick="copyIban()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><text x="12" y="16.5" text-anchor="middle" font-family="Lato,sans-serif" font-weight="900" font-size="10.5" letter-spacing=".5">123</text></svg></span>Kopiraj IBAN številko</button>
-    <button class="srowbtn" onclick="closeSheet();setTimeout(openSettings,250)"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></span>Limiti in nastavitve</button>
+    <button class="srowbtn" onclick="closeSheet();navTo('prefs')"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.7 7.7 0 000-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 00-1.7-1L15 3.2h-4l-.4 2.7c-.6.3-1.2.6-1.7 1l-2.5-1-2 3.5L6.6 11a7.7 7.7 0 000 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.7h4l.4-2.7c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg></span>Limiti in nastavitve</button>
     <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12v15a3 3 0 01-3 3H7a3 3 0 01-3-3v-2h2V4zm2 2v11h1v2a1 1 0 01-2 0v-0H6v0a1 1 0 001 1h8a1 1 0 001-1V4zm1.5 2.5h5v1.5h-5zm0 3h5V11h-5zm0 3h3V14h-3z"/></svg></span>Izpiski</button>
     <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 12h4v9H1zm5 .5l3-1.5h5a1.5 1.5 0 010 3h-3v1h4l5-3a1.6 1.6 0 012 2.4L16 20H6z"/><path d="M9 2h12v8H9zm6 1.8a2.2 2.2 0 100 4.4 2.2 2.2 0 000-4.4z"/></svg></span>Napoved dviga</button>
     <button class="srowbtn" onclick="closeSheet()"><span class="sic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 019 9h2.5l-3.5 4-3.5-4H19a7 7 0 00-11.9-5L5.7 5.6A9 9 0 0112 3zM5 12a7 7 0 0011.9 5l1.4 1.4A9 9 0 013 12H.5L4 8l3.5 4z"/><path d="M10.6 8h2.8l2.6 8h-1.9l-.5-1.7h-3.2l-.5 1.7H8zm.3 4.8h2.2L12 9.4z"/></svg></span>SEPA DB</button>
@@ -225,7 +254,7 @@
   <div class="dash">
     <div class="dashhead">
       <button class="back" onclick="closeSettings()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="title" style="padding-left:0;padding-right:36px">Nastavitve</div>
+      <div class="title" style="padding-left:0;padding-right:36px">Prilagodi domačo stran</div>
     </div>
     <div class="set">
       <div class="sec">Račun</div>
@@ -255,7 +284,6 @@
       <div class="card" id="s-list"></div>
 
       <button class="btn-opt big danger" onclick="resetAll()">PONASTAVI NA PRIVZETO</button>
-      <div class="note" style="text-align:center;margin-top:16px">LarpBank <span id="ver"></span></div>
     </div>
   </div>
 </div>
@@ -263,6 +291,7 @@
 <script src="js/data.js"></script>
 <script src="js/login.js"></script>
 <script src="js/settings.js"></script>
+<script src="js/ads.js"></script>
 <script src="js/inbox.js"></script>
 <script src="js/pay.js"></script>
 <script src="js/flow.js"></script>

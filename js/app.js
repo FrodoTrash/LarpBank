@@ -2,7 +2,7 @@
 // Classic script: shares globals with the other js/*.js files (load order in index.html matters).
 
 // ---------- app behaviour ----------
-const VERSION = "v16";
+const VERSION = "v17";
 document.getElementById('ver').textContent = VERSION;
 // block pinch / double-tap zoom (iOS ignores user-scalable=no)
 ['gesturestart','gesturechange','gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));

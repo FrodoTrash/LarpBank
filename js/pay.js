@@ -13,7 +13,7 @@
 function navTo(id){
   if(id === 'pay') openPay();
   else if(id === 'inbox') openInbox();
-  else { show('dash'); }
+  else show(id);
 }
 function openPay(){ show('pay'); }
 

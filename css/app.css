@@ -27,6 +27,9 @@
   /* ============ LOGIN ============ */
   /* Measured from a 440x956pt reference screenshot; comments give the target centre/top (pt from screen top). */
   .login{flex:1;display:flex;flex-direction:column;padding:0 16px 24px;max-width:440px;margin:0 auto;width:100%}
+  /* login never scrolls: fixed to the viewport, no panning */
+  #login{position:fixed;inset:0;min-height:0;overflow:hidden;touch-action:none;padding-top:env(safe-area-inset-top)}
+  body:not(.in-dash){overflow:hidden}
   .brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:46px;height:34px;position:relative} /* centre ~125 */
   .brand .logo{width:32px;height:32px;border-radius:50%;background:#fff;position:relative}
   .brand .logo::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--bg);top:6px;left:11px}
@@ -70,6 +73,9 @@
   .botrow{display:flex;justify-content:center;gap:8px;margin-top:26px} /* centre ~890 */
   .botbtn{background:#2a2c32;border:0;color:#7cc957;font-size:13.5px;font-weight:700;height:31px;padding:0 16px;border-radius:10px;display:flex;align-items:center;gap:10px;cursor:pointer}
   .botbtn .stars{font-size:11px;letter-spacing:-1px;font-weight:900}
+
+  /* shorter iPhones: use the empty space so everything still fits without scrolling */
+  @media(max-height:900px){.loadbtn{margin-top:20px}.pad{margin-top:20px}}
 
   /* ============ DASHBOARD ============ */
   body.in-dash{background:#1f2024;padding-top:0}
@@ -174,6 +180,34 @@
   .payact button{flex:1;height:66px;border:0;border-radius:12px;background:#7fcb65;color:#1d2a15;font:700 13.5px Lato,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .12s}
   .payact button:active{background:#73b95b}
   .payact svg{width:24px;height:24px}
+
+  /* ============ NABIRALNIK screen ============ */
+  .inhead{position:sticky;top:0;z-index:5;background:#2c2e33;padding-bottom:10px}
+  .inhead .dashhead{position:static}
+  .insearch{display:flex;align-items:center;gap:8px;height:36px;margin:2px 8px 0;padding:0 8px;border-radius:9px;background:#42454f;color:#b9bbc1}
+  .insearch svg{width:21px;height:21px;flex-shrink:0}
+  .insearch input{flex:1;min-width:0;height:36px;background:none;border:0;outline:none;color:#eceef2;font:400 17px Lato,sans-serif;-webkit-appearance:none}
+  .insearch input::placeholder{color:#70737d}
+  .inbody{padding:16px 16px calc(80px + env(safe-area-inset-bottom))}
+  .inrow{display:flex;gap:8px;margin-bottom:15px}
+  .inpill{position:relative;display:flex;align-items:center;gap:9px;height:32px;padding:0 16px;border:0;border-radius:9px;background:#2b2d32;color:#7cc957;font:700 13px Lato,sans-serif;white-space:nowrap;cursor:pointer}
+  .inpill.on{background:#7fcb65;color:#1d2a15}
+  .inpill input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  .inpill.clr i{width:14px;height:14px;border-radius:50%;background:#6b6e78;color:#2b2d32;font:900 9px/14px Lato,sans-serif;text-align:center}
+  .msg{display:flex;align-items:center;width:100%;margin-bottom:8.5px;padding:17px 16px;border:0;border-radius:11px;background:#2b2d32;color:#eceef2;font-family:Lato,sans-serif;text-align:left;cursor:pointer}
+  .msg:active{background:#34363c}
+  .msg .env{width:22px;height:18px;margin:0 17px 0 1px;color:#5aa9f2;flex-shrink:0}
+  .msg .mt{flex:1;min-width:0}
+  .msg .mn{font-size:16px;font-weight:700;line-height:19px;overflow-wrap:anywhere}
+  .msg .ms{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:15px;line-height:18px;color:#5aa9f2}
+  .msg .ms svg{width:11px;height:15px}
+  .msg.imp .ms{color:#f08a2e}
+  .msg.read .env,.msg.read .ms{color:#8a8c93}
+  .msg .mb{display:none;margin-top:10px;font-size:14px;line-height:19px;color:#c4c6cb}
+  .msg.open .mb{display:block}
+  .msg .chev{width:10px;height:16px;margin-left:12px;color:#b9bbc1;flex-shrink:0;transition:transform .2s}
+  .msg.open .chev{transform:rotate(90deg)}
+  #in-unread.on{color:#f08a2e}
 
   /* ============ MOŽNOSTI bottom sheet ============ */
   #sheet{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,0);visibility:hidden;transition:background .3s,visibility 0s .35s}

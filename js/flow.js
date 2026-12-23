@@ -108,6 +108,6 @@ window.addEventListener('pageshow', e => { if(e.persisted) comeBack(); });
   if(a && a.screen !== 'login' && Date.now() - a.t <= LOCK_AFTER){
     document.getElementById('splash').classList.add('out');
     goDash();
-    if(a.screen === 'settings') openSettings(); else show(a.screen);
+    if(a.screen === 'settings') openSettings(); else if(a.screen === 'inbox') openInbox(); else show(a.screen);
   } else lock(true);
 })();

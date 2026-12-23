@@ -1,15 +1,18 @@
 // Plačaj screen (bottom nav), Možnosti bottom sheet, toast.
 // Classic script: shares globals with the other js/*.js files (load order in index.html matters).
 
-// Pay screen reuses the dashboard's bottom nav (cloned once, active tab swapped).
+// Other screens reuse the dashboard's bottom nav (cloned once, active tab swapped).
 (function(){
-  const src = document.querySelector('#dash .navbar'), dst = document.querySelector('#pay .navbar[data-clone]');
-  dst.innerHTML = src.innerHTML;
-  dst.querySelectorAll('.navitem').forEach(n => n.classList.toggle('on', n.dataset.nav === 'pay'));
+  const src = document.querySelector('#dash .navbar');
+  document.querySelectorAll('.navbar[data-clone]').forEach(dst => {
+    dst.innerHTML = src.innerHTML;
+    dst.querySelectorAll('.navitem').forEach(n => n.classList.toggle('on', n.dataset.nav === dst.dataset.clone));
+  });
 })();
 
 function navTo(id){
   if(id === 'pay') openPay();
+  else if(id === 'inbox') openInbox();
   else { show('dash'); }
 }
 function openPay(){ show('pay'); }

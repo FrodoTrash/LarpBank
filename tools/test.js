@@ -56,6 +56,14 @@ const server = http.createServer((req, res) => {
   await page.waitForTimeout(900);
   check('PIN 848484 unlocks', await on('dash'));
 
+  await page.click('#dash .navitem[data-nav=inbox]'); await page.waitForTimeout(200); await shot('7-inbox');
+  check('Nabiralnik opens with messages', await on('inbox') && await page.$$eval('.msg', e => e.length) > 5);
+  await page.click('.msg'); check('tapping a message opens and reads it', await page.$eval('.msg', e => e.classList.contains('open') && e.classList.contains('read')));
+  await page.fill('#in-q', 'vzdrževalna'); check('search filters', await page.$$eval('.msg', e => e.length) === 1);
+  await page.fill('#in-q', ''); await page.click('[data-tab=push]'); await shot('8-push');
+  check('push tab lists transactions', (await page.textContent('#in-list')).includes('TEST PRILIV'));
+  await page.click('#inbox .navitem[data-nav=dash]');
+
   // background for N seconds, then return
   const away = (sec) => page.evaluate((sec) => {
     const set = (v) => { Object.defineProperty(document, 'visibilityState', { value: v, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
@@ -65,6 +73,13 @@ const server = http.createServer((req, res) => {
   await away(20); check('20s in background keeps the current screen', await on('pay'));
   await page.reload(); check('reload resumes the current screen', await on('pay'));
   await away(31); check('31s in background re-locks', await on('login'));
+  for (const h of [956, 852]) {
+    await page.setViewportSize({ width: h === 956 ? 440 : 393, height: h });
+    await page.evaluate(() => window.scrollTo(0, 200)); await page.mouse.wheel(0, 300); await page.waitForTimeout(100);
+    // +62pt/34pt: safe areas are 0 in this browser
+    const r = await page.evaluate(() => ({ y: scrollY, b: document.querySelector('.botrow').getBoundingClientRect().bottom }));
+    check(`login does not scroll and fits at ${h}pt (${JSON.stringify(r)})`, r.y === 0 && r.b + 62 <= h - 20);
+  }
   check('no page errors' + (errors.length ? ': ' + errors.join(' | ') : ''), errors.length === 0);
   console.log('screenshots:', OUT);
   await browser.close(); server.close(); process.exit(ok ? 0 : 1);

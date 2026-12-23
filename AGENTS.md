@@ -17,7 +17,8 @@ The UI text is in Slovenian.
 | `js/data.js` | `DEFAULTS`, localStorage (`larpbank_data`), `fmt`/`parseAmt`/`fdate`, `renderBal()` for the dashboard. |
 | `js/login.js` | PIN pad. `PIN = "848484"`. |
 | `js/settings.js` | Nastavitve screen; `show(id)` switches screens. |
-| `js/pay.js` | Plačaj screen (tiles are decorative), Možnosti bottom sheet, `toast()`. Clones the dashboard nav into `#pay`. |
+| `js/inbox.js` | Nabiralnik screen. Messages are generated from today's date and the fake IBAN; push notifications come from `D.tx`. |
+| `js/pay.js` | Plačaj screen (tiles are decorative), Možnosti bottom sheet, `toast()`. Clones the dashboard nav into every `.navbar[data-clone]`. |
 | `js/flow.js` | Launch timeline + Face ID playback + re-lock on resume. Timings come from a screen recording of a real app. |
 | `js/app.js` | `VERSION` (shown in Nastavitve), no-zoom/no-select, service-worker auto-update. |
 | `sw.js` | Network-first cache. **Add new files to `ASSETS`.** |
